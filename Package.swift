@@ -17,8 +17,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
-        .package(url: "https://github.com/rule-codes/renderer", branch: "main"),
-        .package(url: "https://github.com/rule-codes/renderer-document", branch: "main"),
+        .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(url: "https://github.com/rule-codes/svg-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(
@@ -36,10 +35,6 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/rule-codes/dictionary",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/dictionary-ordered",
             branch: "main"
         ),
         .package(
@@ -68,7 +63,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Renderer", package: "renderer"),
-                .product(name: "Renderer Document", package: "renderer-document"),
+                .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "SVG Standard", package: "svg-standard"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "ASCII", package: "ascii"),
@@ -77,7 +72,7 @@ let package = Package(
                 .product(name: "Dictionary", package: "dictionary"),
                 .product(
                     name: "Dictionary Ordered",
-                    package: "dictionary-ordered"
+                    package: "dictionary"
                 ),
                 .product(name: "Ownership Shared Primitive", package: "ownership-shared"),
                 .product(name: "Hash Indexed Primitive", package: "hash-table"),
