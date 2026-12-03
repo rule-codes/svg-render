@@ -1,7 +1,7 @@
 import RFC_3987
-public import SVG_Standard
+public import W3C_SVG
 
-extension SVG_Standard::SVG_Standard.Filters.Filter {
+extension W3C.SVG.`2`.Filters.Filter {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -17,13 +17,13 @@ extension SVG_Standard::SVG_Standard.Filters.Filter {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Filter: SVG.View {
+extension W3C.SVG.`2`.Filters.Filter: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Blend {
+extension W3C.SVG.`2`.Filters.Blend {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -36,13 +36,13 @@ extension SVG_Standard::SVG_Standard.Filters.Blend {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Blend: SVG.View {
+extension W3C.SVG.`2`.Filters.Blend: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.ColorMatrix {
+extension W3C.SVG.`2`.Filters.ColorMatrix {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -55,13 +55,13 @@ extension SVG_Standard::SVG_Standard.Filters.ColorMatrix {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.ColorMatrix: SVG.View {
+extension W3C.SVG.`2`.Filters.ColorMatrix: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.ComponentTransfer {
+extension W3C.SVG.`2`.Filters.ComponentTransfer {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -72,13 +72,13 @@ extension SVG_Standard::SVG_Standard.Filters.ComponentTransfer {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.ComponentTransfer: SVG.View {
+extension W3C.SVG.`2`.Filters.ComponentTransfer: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Composite {
+extension W3C.SVG.`2`.Filters.Composite {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -95,13 +95,13 @@ extension SVG_Standard::SVG_Standard.Filters.Composite {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Composite: SVG.View {
+extension W3C.SVG.`2`.Filters.Composite: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.ConvolveMatrix {
+extension W3C.SVG.`2`.Filters.ConvolveMatrix {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -120,13 +120,13 @@ extension SVG_Standard::SVG_Standard.Filters.ConvolveMatrix {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.ConvolveMatrix: SVG.View {
+extension W3C.SVG.`2`.Filters.ConvolveMatrix: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.DiffuseLighting {
+extension W3C.SVG.`2`.Filters.DiffuseLighting {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -139,13 +139,13 @@ extension SVG_Standard::SVG_Standard.Filters.DiffuseLighting {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.DiffuseLighting: SVG.View {
+extension W3C.SVG.`2`.Filters.DiffuseLighting: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.SpecularLighting {
+extension W3C.SVG.`2`.Filters.SpecularLighting {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -159,13 +159,13 @@ extension SVG_Standard::SVG_Standard.Filters.SpecularLighting {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.SpecularLighting: SVG.View {
+extension W3C.SVG.`2`.Filters.SpecularLighting: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.DistantLight {
+extension W3C.SVG.`2`.Filters.DistantLight {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -176,13 +176,13 @@ extension SVG_Standard::SVG_Standard.Filters.DistantLight {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.DistantLight: SVG.View {
+extension W3C.SVG.`2`.Filters.DistantLight: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.PointLight {
+extension W3C.SVG.`2`.Filters.PointLight {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -194,13 +194,13 @@ extension SVG_Standard::SVG_Standard.Filters.PointLight {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.PointLight: SVG.View {
+extension W3C.SVG.`2`.Filters.PointLight: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.SpotLight {
+extension W3C.SVG.`2`.Filters.SpotLight {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -217,13 +217,13 @@ extension SVG_Standard::SVG_Standard.Filters.SpotLight {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.SpotLight: SVG.View {
+extension W3C.SVG.`2`.Filters.SpotLight: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.DisplacementMap {
+extension W3C.SVG.`2`.Filters.DisplacementMap {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -238,13 +238,13 @@ extension SVG_Standard::SVG_Standard.Filters.DisplacementMap {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.DisplacementMap: SVG.View {
+extension W3C.SVG.`2`.Filters.DisplacementMap: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.DropShadow {
+extension W3C.SVG.`2`.Filters.DropShadow {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -260,13 +260,13 @@ extension SVG_Standard::SVG_Standard.Filters.DropShadow {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.DropShadow: SVG.View {
+extension W3C.SVG.`2`.Filters.DropShadow: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Flood {
+extension W3C.SVG.`2`.Filters.Flood {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -278,13 +278,13 @@ extension SVG_Standard::SVG_Standard.Filters.Flood {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Flood: SVG.View {
+extension W3C.SVG.`2`.Filters.Flood: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.GaussianBlur {
+extension W3C.SVG.`2`.Filters.GaussianBlur {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -297,13 +297,13 @@ extension SVG_Standard::SVG_Standard.Filters.GaussianBlur {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.GaussianBlur: SVG.View {
+extension W3C.SVG.`2`.Filters.GaussianBlur: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Image {
+extension W3C.SVG.`2`.Filters.Image {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -315,13 +315,13 @@ extension SVG_Standard::SVG_Standard.Filters.Image {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Image: SVG.View {
+extension W3C.SVG.`2`.Filters.Image: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Merge {
+extension W3C.SVG.`2`.Filters.Merge {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -331,13 +331,13 @@ extension SVG_Standard::SVG_Standard.Filters.Merge {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Merge: SVG.View {
+extension W3C.SVG.`2`.Filters.Merge: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.MergeNode {
+extension W3C.SVG.`2`.Filters.MergeNode {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -347,13 +347,13 @@ extension SVG_Standard::SVG_Standard.Filters.MergeNode {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.MergeNode: SVG.View {
+extension W3C.SVG.`2`.Filters.MergeNode: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Morphology {
+extension W3C.SVG.`2`.Filters.Morphology {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -366,13 +366,13 @@ extension SVG_Standard::SVG_Standard.Filters.Morphology {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Morphology: SVG.View {
+extension W3C.SVG.`2`.Filters.Morphology: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Offset {
+extension W3C.SVG.`2`.Filters.Offset {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -385,13 +385,13 @@ extension SVG_Standard::SVG_Standard.Filters.Offset {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Offset: SVG.View {
+extension W3C.SVG.`2`.Filters.Offset: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Tile {
+extension W3C.SVG.`2`.Filters.Tile {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -402,13 +402,13 @@ extension SVG_Standard::SVG_Standard.Filters.Tile {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Tile: SVG.View {
+extension W3C.SVG.`2`.Filters.Tile: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Turbulence {
+extension W3C.SVG.`2`.Filters.Turbulence {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -423,13 +423,13 @@ extension SVG_Standard::SVG_Standard.Filters.Turbulence {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.Turbulence: SVG.View {
+extension W3C.SVG.`2`.Filters.Turbulence: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.TransferFunction {
+extension W3C.SVG.`2`.Filters.TransferFunction {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -445,7 +445,7 @@ extension SVG_Standard::SVG_Standard.Filters.TransferFunction {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Filters.TransferFunction: SVG.View {
+extension W3C.SVG.`2`.Filters.TransferFunction: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }

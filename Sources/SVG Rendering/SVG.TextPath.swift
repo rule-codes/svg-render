@@ -1,7 +1,7 @@
 import RFC_3987
-public import SVG_Standard
+public import W3C_SVG
 
-extension SVG_Standard::SVG_Standard.Text.TextPath {
+extension W3C.SVG.`2`.Text.TextPath {
 
     /// The text path holding its own text followed by `content`, such as `tspan` elements.
     public func callAsFunction<Content: SVG.View>(
@@ -21,7 +21,7 @@ extension SVG_Standard::SVG_Standard.Text.TextPath {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Text.TextPath: SVG.View {
+extension W3C.SVG.`2`.Text.TextPath: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }

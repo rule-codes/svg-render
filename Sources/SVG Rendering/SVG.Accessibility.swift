@@ -1,10 +1,10 @@
-public import SVG_Standard
+public import W3C_SVG
 
 extension SVG.View {
 
     /// What the element is to assistive technology, such as `.graphicsDocument` for a chart
     /// or `.img` for an icon that is described as a whole.
-    public func role(_ role: SVG_Standard.Accessibility.Role) -> SVG._Attributes<Self> {
+    public func role(_ role: W3C.SVG.`2`.Accessibility.Role) -> SVG._Attributes<Self> {
         attribute("role", role.rawValue)
     }
 

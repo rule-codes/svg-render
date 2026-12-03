@@ -12,9 +12,9 @@ struct `SVG descriptive element Tests` {
     @Test
     func `a title is the first child of the root, with its text escaped`() {
         let drawn = Self.render(
-            SVG_Standard.Document.SVG(width: 10, height: 10) {
-                SVG_Standard.Document.Title("Tom & Jerry <logo>")
-                SVG_Standard.Document.Description("A cat chasing a mouse")
+            W3C.SVG.`2`.Document.SVG(width: 10, height: 10) {
+                W3C.SVG.`2`.Document.Title("Tom & Jerry <logo>")
+                W3C.SVG.`2`.Document.Description("A cat chasing a mouse")
             }
         )
         let afterRoot = drawn.drop { $0 != ">" }.dropFirst()
@@ -27,7 +27,7 @@ struct `SVG descriptive element Tests` {
     @Test
     func `metadata holds builder content`() {
         let drawn = Self.render(
-            SVG_Standard.Document.Metadata(id: "meta") {
+            W3C.SVG.`2`.Document.Metadata(id: "meta") {
                 SVG.Element(tag: "rdf:RDF") { SVG.Empty() }
             }
         )
@@ -41,11 +41,11 @@ extension `SVG descriptive element Tests` {
     @Test
     func `an element writes its own fields in the same order as the modifiers`() {
         #expect(
-            Self.render(SVG_Standard.Paint.Stop(offset: 0, stopColor: .named("white"), stopOpacity: 1))
+            Self.render(W3C.SVG.`2`.Paint.Stop(offset: 0, stopColor: .named("white"), stopOpacity: 1))
                 == #"<stop stop-opacity="1" stop-color="white" offset="0"></stop>"#
         )
         #expect(
-            Self.render(SVG_Standard.Document.SVG(width: 10, height: 20))
+            Self.render(W3C.SVG.`2`.Document.SVG(width: 10, height: 20))
                 == #"<svg height="20" width="10"></svg>"#
         )
     }

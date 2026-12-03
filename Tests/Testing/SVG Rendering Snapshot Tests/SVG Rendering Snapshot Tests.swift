@@ -1,5 +1,5 @@
 import SVG_Rendering_Test_Support
-import SVG_Standard
+import W3C_SVG
 import Testing
 import Tests_Inline_Snapshot
 
@@ -65,7 +65,7 @@ extension SVG.Test.Snapshot {
         snapshot(
             as: .svg,
             {
-                SVG_Standard::SVG_Standard.Shapes.Circle(cx: 50, cy: 50, r: 40)()
+                W3C.SVG.`2`.Shapes.Circle(cx: 50, cy: 50, r: 40)()
             },
             matches: {
                 """
@@ -80,7 +80,7 @@ extension SVG.Test.Snapshot {
         snapshot(
             as: .svg,
             {
-                SVG_Standard::SVG_Standard.Shapes.Rectangle(x: 10, y: 20, width: 100, height: 50)()
+                W3C.SVG.`2`.Shapes.Rectangle(x: 10, y: 20, width: 100, height: 50)()
             },
             matches: {
                 """
@@ -95,10 +95,10 @@ extension SVG.Test.Snapshot {
         snapshot(
             as: .svg,
             {
-                SVG_Standard::SVG_Standard.Document.SVG(
+                W3C.SVG.`2`.Document.SVG(
                     width: .number(200),
                     height: .number(100),
-                    viewBox: SVG_Standard::SVG_Standard.Types.ViewBox(minX: 0, minY: 0, width: 200, height: 100)
+                    viewBox: W3C.SVG.`2`.Types.ViewBox(minX: 0, minY: 0, width: 200, height: 100)
                 )()
             },
             matches: {
@@ -114,7 +114,7 @@ extension SVG.Test.Snapshot {
         snapshot(
             as: .svg,
             {
-                SVG_Standard::SVG_Standard.Shapes.Circle(cx: 50, cy: 50, r: 40)()
+                W3C.SVG.`2`.Shapes.Circle(cx: 50, cy: 50, r: 40)()
                     .fill(.named("red"))
                     .stroke(.named("black"))
                     .strokeWidth(2)
@@ -132,8 +132,8 @@ extension SVG.Test.Snapshot {
         snapshot(
             as: .svg,
             {
-                SVG_Standard::SVG_Standard.Document.SVG(width: .number(100), height: .number(100)) {
-                    SVG_Standard::SVG_Standard.Shapes.Circle(cx: 50, cy: 50, r: 40)()
+                W3C.SVG.`2`.Document.SVG(width: .number(100), height: .number(100)) {
+                    W3C.SVG.`2`.Shapes.Circle(cx: 50, cy: 50, r: 40)()
                         .fill(.named("blue"))
                 }
             },
@@ -373,16 +373,16 @@ extension SVG.Test.Snapshot {
         snapshot(
             as: .svg,
             {
-                SVG_Standard::SVG_Standard.Document.SVG(
+                W3C.SVG.`2`.Document.SVG(
                     width: .number(200),
                     height: .number(200),
-                    viewBox: SVG_Standard::SVG_Standard.Types.ViewBox(minX: 0, minY: 0, width: 200, height: 200)
+                    viewBox: W3C.SVG.`2`.Types.ViewBox(minX: 0, minY: 0, width: 200, height: 200)
                 ) {
-                    SVG_Standard::SVG_Standard.Shapes.Circle(cx: 100, cy: 100, r: 50)()
+                    W3C.SVG.`2`.Shapes.Circle(cx: 100, cy: 100, r: 50)()
                         .fill(.named("blue"))
                         .stroke(.named("black"))
                         .strokeWidth(2)
-                    SVG_Standard::SVG_Standard.Shapes.Rectangle(x: 25, y: 25, width: 50, height: 50)()
+                    W3C.SVG.`2`.Shapes.Rectangle(x: 25, y: 25, width: 50, height: 50)()
                         .fill(.named("red"))
                 }
             },
@@ -401,7 +401,7 @@ extension SVG.Test.Snapshot {
         snapshot(
             as: .svg,
             {
-                SVG_Standard::SVG_Standard.Document.SVG(
+                W3C.SVG.`2`.Document.SVG(
                     width: .number(200),
                     height: .number(200)
                 ) {

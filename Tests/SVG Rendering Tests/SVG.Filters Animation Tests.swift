@@ -13,12 +13,12 @@ struct `SVG filter, animation, presentation and accessibility Tests` {
     @Test
     func `a drop shadow filter writes its region and primitives`() {
         let drawn = Self.render(
-            SVG_Standard.Filters.Filter(id: "shadow", x: .percentage(-10), width: .percentage(120)) {
-                SVG_Standard.Filters.GaussianBlur(in: .sourceAlpha, stdDeviation: 3, result: "blur")
-                SVG_Standard.Filters.Offset(in: "blur", dx: 2, dy: 2, result: "moved")
-                SVG_Standard.Filters.Merge {
-                    SVG_Standard.Filters.MergeNode(in: "moved")
-                    SVG_Standard.Filters.MergeNode(in: .sourceGraphic)
+            W3C.SVG.`2`.Filters.Filter(id: "shadow", x: .percentage(-10), width: .percentage(120)) {
+                W3C.SVG.`2`.Filters.GaussianBlur(in: .sourceAlpha, stdDeviation: 3, result: "blur")
+                W3C.SVG.`2`.Filters.Offset(in: "blur", dx: 2, dy: 2, result: "moved")
+                W3C.SVG.`2`.Filters.Merge {
+                    W3C.SVG.`2`.Filters.MergeNode(in: "moved")
+                    W3C.SVG.`2`.Filters.MergeNode(in: .sourceGraphic)
                 }
             }
         )
@@ -37,9 +37,9 @@ struct `SVG filter, animation, presentation and accessibility Tests` {
     @Test
     func `a component transfer holds one function per channel`() {
         let drawn = Self.render(
-            SVG_Standard.Filters.ComponentTransfer {
-                SVG_Standard.Filters.FuncR(type: .table, tableValues: [0, 0.5, 1])
-                SVG_Standard.Filters.FuncA(type: .linear, slope: 0.5)
+            W3C.SVG.`2`.Filters.ComponentTransfer {
+                W3C.SVG.`2`.Filters.FuncR(type: .table, tableValues: [0, 0.5, 1])
+                W3C.SVG.`2`.Filters.FuncA(type: .linear, slope: 0.5)
             }
         )
         #expect(drawn.contains(#"<feFuncR "#))
@@ -52,7 +52,7 @@ struct `SVG filter, animation, presentation and accessibility Tests` {
     @Test
     func `a composite writes its operator and coefficients`() {
         let drawn = Self.render(
-            SVG_Standard.Filters.Composite(in: .sourceGraphic, in2: "noise", operator: .arithmetic, k2: 1, k3: 0.25)
+            W3C.SVG.`2`.Filters.Composite(in: .sourceGraphic, in2: "noise", operator: .arithmetic, k2: 1, k3: 0.25)
         )
         #expect(drawn.contains(#"operator="arithmetic""#))
         #expect(drawn.contains(#"in2="noise""#))
@@ -63,7 +63,7 @@ struct `SVG filter, animation, presentation and accessibility Tests` {
     @Test
     func `an animation writes its timing and values`() {
         let drawn = Self.render(
-            SVG_Standard.Animation.Animate(
+            W3C.SVG.`2`.Animation.Animate(
                 attributeName: "r",
                 dur: .seconds(2),
                 repeatCount: .indefinite,
@@ -88,8 +88,8 @@ struct `SVG filter, animation, presentation and accessibility Tests` {
     func `a motion follows the path its mpath names`() throws {
         let track = try IETF.RFC.`3987`.IRI.Reference("#track")
         let drawn = Self.render(
-            SVG_Standard.Animation.AnimateMotion(rotate: .auto, dur: .seconds(4)) {
-                SVG_Standard.Animation.MPath(href: track)
+            W3C.SVG.`2`.Animation.AnimateMotion(rotate: .auto, dur: .seconds(4)) {
+                W3C.SVG.`2`.Animation.MPath(href: track)
             }
         )
         #expect(drawn.contains(#"rotate="auto""#))
@@ -99,11 +99,11 @@ struct `SVG filter, animation, presentation and accessibility Tests` {
     @Test
     func `a transform animation and a set write their own attributes`() {
         let turn = Self.render(
-            SVG_Standard.Animation.AnimateTransform(attributeName: "transform", type: .rotate, dur: .seconds(1), from: "0 50 50", to: "360 50 50")
+            W3C.SVG.`2`.Animation.AnimateTransform(attributeName: "transform", type: .rotate, dur: .seconds(1), from: "0 50 50", to: "360 50 50")
         )
         #expect(turn.contains(#"type="rotate""#))
         #expect(turn.contains(#"from="0 50 50""#))
-        let set = Self.render(SVG_Standard.Animation.Set(attributeName: "visibility", to: "hidden", begin: "click"))
+        let set = Self.render(W3C.SVG.`2`.Animation.Set(attributeName: "visibility", to: "hidden", begin: "click"))
         #expect(set.contains(#"to="hidden""#))
         #expect(set.contains(#"begin="click""#))
     }
@@ -164,10 +164,10 @@ struct `SVG filter, animation, presentation and accessibility Tests` {
 
     @Test
     func `preserveAspectRatio is typed on the root and on images`() throws {
-        let root = Self.render(SVG_Standard.Document.SVG(preserveAspectRatio: .xMidYMidSlice))
+        let root = Self.render(W3C.SVG.`2`.Document.SVG(preserveAspectRatio: .xMidYMidSlice))
         #expect(root.contains(#"preserveAspectRatio="xMidYMid slice""#))
         let image = Self.render(
-            SVG_Standard.Embedded.Image(href: try IETF.RFC.`3987`.IRI.Reference("a.png"), preserveAspectRatio: .stretch)
+            W3C.SVG.`2`.Embedded.Image(href: try IETF.RFC.`3987`.IRI.Reference("a.png"), preserveAspectRatio: .stretch)
         )
         #expect(image.contains(#"preserveAspectRatio="none""#))
     }
@@ -175,12 +175,12 @@ struct `SVG filter, animation, presentation and accessibility Tests` {
     @Test
     func `text writes its rotate, textLength and lengthAdjust fields`() {
         let drawn = Self.render(
-            SVG_Standard.Text.Text(rotate: [0, 15, 30], textLength: 120, lengthAdjust: .spacingAndGlyphs, content: "abc")
+            W3C.SVG.`2`.Text.Text(rotate: [0, 15, 30], textLength: 120, lengthAdjust: .spacingAndGlyphs, content: "abc")
         )
         #expect(drawn.contains(#"rotate="0 15 30""#))
         #expect(drawn.contains(#"textLength="120""#))
         #expect(drawn.contains(#"lengthAdjust="spacingAndGlyphs""#))
-        let span = Self.render(SVG_Standard.Text.TSpan(rotate: [90], content: "x"))
+        let span = Self.render(W3C.SVG.`2`.Text.TSpan(rotate: [90], content: "x"))
         #expect(span.contains(#"rotate="90""#))
     }
 }

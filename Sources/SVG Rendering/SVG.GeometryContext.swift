@@ -1,6 +1,6 @@
 import Dictionary_Ordered
 import Formatter
-public import SVG_Standard
+public import W3C_SVG
 
 extension Geometry.Ball.SVGContext: SVG.View
 where Scalar == Double, Space == W3C.SVG.Space, N == 2 {

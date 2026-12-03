@@ -18,7 +18,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
-        .package(url: "https://github.com/rule-codes/svg-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-svg", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/formatter",
@@ -64,7 +64,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Renderer", package: "renderer"),
                 .product(name: "Renderer Document", package: "renderer"),
-                .product(name: "SVG Standard", package: "svg-standard"),
+                .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Formatter", package: "formatter"),

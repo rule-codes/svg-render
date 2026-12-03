@@ -1,8 +1,8 @@
 import Dictionary_Ordered
 import RFC_3987
-public import SVG_Standard
+public import W3C_SVG
 
-extension SVG_Standard::SVG_Standard.Animation.Animate {
+extension W3C.SVG.`2`.Animation.Animate {
 
     /// The animation holding `content`, such as a `title` or `desc`.
     public func callAsFunction<Content: SVG.View>(
@@ -16,13 +16,13 @@ extension SVG_Standard::SVG_Standard.Animation.Animate {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Animation.Animate: SVG.View {
+extension W3C.SVG.`2`.Animation.Animate: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Animation.Set {
+extension W3C.SVG.`2`.Animation.Set {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -35,13 +35,13 @@ extension SVG_Standard::SVG_Standard.Animation.Set {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Animation.Set: SVG.View {
+extension W3C.SVG.`2`.Animation.Set: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Animation.AnimateMotion {
+extension W3C.SVG.`2`.Animation.AnimateMotion {
 
     /// The motion holding `content`, such as the `mpath` it follows.
     public func callAsFunction<Content: SVG.View>(
@@ -57,13 +57,13 @@ extension SVG_Standard::SVG_Standard.Animation.AnimateMotion {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Animation.AnimateMotion: SVG.View {
+extension W3C.SVG.`2`.Animation.AnimateMotion: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Animation.AnimateTransform {
+extension W3C.SVG.`2`.Animation.AnimateTransform {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -77,13 +77,13 @@ extension SVG_Standard::SVG_Standard.Animation.AnimateTransform {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Animation.AnimateTransform: SVG.View {
+extension W3C.SVG.`2`.Animation.AnimateTransform: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Animation.MPath: SVG.View {
+extension W3C.SVG.`2`.Animation.MPath: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .href(self.href?.value)
@@ -93,7 +93,7 @@ extension SVG_Standard::SVG_Standard.Animation.MPath: SVG.View {
 extension SVG.View {
 
     /// Writes the timing attributes of an animation element as one attribute layer, in a fixed order.
-    func timing(_ timing: SVG_Standard.Animation.Timing) -> SVG._Attributes<Self> {
+    func timing(_ timing: W3C.SVG.`2`.Animation.Timing) -> SVG._Attributes<Self> {
         var attributes = SVG.Context.Attributes()
         func set(_ name: String, _ value: String?) {
             if let value { attributes.set(name, value) }
@@ -111,7 +111,7 @@ extension SVG.View {
     }
 
     /// Writes the value and addition attributes of an animation element as one attribute layer.
-    func values(_ values: SVG_Standard.Animation.Values) -> SVG._Attributes<Self> {
+    func values(_ values: W3C.SVG.`2`.Animation.Values) -> SVG._Attributes<Self> {
         var attributes = SVG.Context.Attributes()
         func set(_ name: String, _ value: String?) {
             if let value { attributes.set(name, value) }

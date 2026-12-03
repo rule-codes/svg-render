@@ -1,7 +1,7 @@
 import RFC_3987
-public import SVG_Standard
+public import W3C_SVG
 
-extension SVG_Standard::SVG_Standard.Linking.Anchor {
+extension W3C.SVG.`2`.Linking.Anchor {
 
     /// The link holding `content`: the drawn content becomes the link's clickable area.
     public func callAsFunction<Content: SVG.View>(
@@ -19,13 +19,13 @@ extension SVG_Standard::SVG_Standard.Linking.Anchor {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Linking.Anchor: SVG.View {
+extension W3C.SVG.`2`.Linking.Anchor: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Linking.View: SVG.View {
+extension W3C.SVG.`2`.Linking.View: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)

@@ -3,4 +3,4 @@
 @_exported public import Formatter
 @_exported public import Renderer
 @_exported public import Renderer_Document
-@_exported public import SVG_Standard
+@_exported public import W3C_SVG

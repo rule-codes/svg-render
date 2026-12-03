@@ -1,6 +1,6 @@
 # svg-render
 
-Use this package when you write SVG markup from Swift with a result builder and render it to bytes or a string. Start from `SVG.View`: build elements with `SVG.Element`, text with `SVG.Text`, and set attributes with modifiers. Render into any byte collection, or into a string with an optional `SVG.Context.Configuration`. If you want lowercase element builders named after SVG tags and one import for the W3C SVG model, use swift-svg. If you only need the SVG element and value types, use swift-svg-standard.
+Use this package when you write SVG markup from Swift with a result builder and render it to bytes or a string. Start from `SVG.View`: build elements with `SVG.Element`, text with `SVG.Text`, and set attributes with modifiers. Render into any byte collection, or into a string with an optional `SVG.Context.Configuration`. If you want lowercase element builders named after SVG tags and one import for the W3C SVG model, use swift-svg. If you only need the SVG element and value types, use rule-codes/w3c-svg.
 
 ## Laws
 

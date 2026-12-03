@@ -2,7 +2,7 @@ public import Byte
 import Dictionary_Ordered
 import Formatter
 public import Renderer
-public import SVG_Standard
+public import W3C_SVG
 import Space
 
 public enum SVG {}
@@ -153,11 +153,11 @@ extension SVG.View {
 
 extension SVG.View {
 
-    public func viewBox(_ value: SVG_Standard.Types.ViewBox?) -> SVG._Attributes<Self> {
+    public func viewBox(_ value: W3C.SVG.`2`.Types.ViewBox?) -> SVG._Attributes<Self> {
         attribute("viewBox", value?.description)
     }
 
-    public func preserveAspectRatio(_ value: SVG_Standard.Types.PreserveAspectRatio?) -> SVG._Attributes<Self> {
+    public func preserveAspectRatio(_ value: W3C.SVG.`2`.Types.PreserveAspectRatio?) -> SVG._Attributes<Self> {
         attribute("preserveAspectRatio", value?.description)
     }
 
@@ -218,11 +218,11 @@ extension SVG.View {
 
 extension SVG.View {
 
-    public func textLength(_ value: SVG_Standard.Types.Length?) -> SVG._Attributes<Self> {
+    public func textLength(_ value: W3C.SVG.`2`.Types.Length?) -> SVG._Attributes<Self> {
         attribute("textLength", value?.description)
     }
 
-    public func lengthAdjust(_ value: SVG_Standard.Text.Text.LengthAdjust?) -> SVG._Attributes<Self> {
+    public func lengthAdjust(_ value: W3C.SVG.`2`.Text.Text.LengthAdjust?) -> SVG._Attributes<Self> {
         attribute("lengthAdjust", value?.rawValue)
     }
 }

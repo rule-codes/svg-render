@@ -1,9 +1,9 @@
 import Dictionary_Ordered
 import Formatter
 import RFC_3987
-public import SVG_Standard
+public import W3C_SVG
 
-extension SVG_Standard::SVG_Standard.Shapes.Circle {
+extension W3C.SVG.`2`.Shapes.Circle {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -15,7 +15,7 @@ extension SVG_Standard::SVG_Standard.Shapes.Circle {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Shapes.Rectangle {
+extension W3C.SVG.`2`.Shapes.Rectangle {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -28,7 +28,7 @@ extension SVG_Standard::SVG_Standard.Shapes.Rectangle {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Shapes.Ellipse {
+extension W3C.SVG.`2`.Shapes.Ellipse {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -41,7 +41,7 @@ extension SVG_Standard::SVG_Standard.Shapes.Ellipse {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Shapes.Line {
+extension W3C.SVG.`2`.Shapes.Line {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -54,7 +54,7 @@ extension SVG_Standard::SVG_Standard.Shapes.Line {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Shapes.Polygon {
+extension W3C.SVG.`2`.Shapes.Polygon {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -64,7 +64,7 @@ extension SVG_Standard::SVG_Standard.Shapes.Polygon {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Shapes.Polyline {
+extension W3C.SVG.`2`.Shapes.Polyline {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -74,7 +74,7 @@ extension SVG_Standard::SVG_Standard.Shapes.Polyline {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paths.Path {
+extension W3C.SVG.`2`.Paths.Path {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -85,7 +85,7 @@ extension SVG_Standard::SVG_Standard.Paths.Path {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.SVG {
+extension W3C.SVG.`2`.Document.SVG {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -100,7 +100,7 @@ extension SVG_Standard::SVG_Standard.Document.SVG {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.Group {
+extension W3C.SVG.`2`.Document.Group {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -110,7 +110,7 @@ extension SVG_Standard::SVG_Standard.Document.Group {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.Defs {
+extension W3C.SVG.`2`.Document.Defs {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -119,7 +119,7 @@ extension SVG_Standard::SVG_Standard.Document.Defs {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.Symbol {
+extension W3C.SVG.`2`.Document.Symbol {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -137,7 +137,7 @@ extension SVG_Standard::SVG_Standard.Document.Symbol {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.Use {
+extension W3C.SVG.`2`.Document.Use {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -151,7 +151,7 @@ extension SVG_Standard::SVG_Standard.Document.Use {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Text.Text {
+extension W3C.SVG.`2`.Text.Text {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -172,7 +172,7 @@ extension SVG_Standard::SVG_Standard.Text.Text {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Text.TSpan {
+extension W3C.SVG.`2`.Text.TSpan {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -193,7 +193,7 @@ extension SVG_Standard::SVG_Standard.Text.TSpan {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paint.LinearGradient {
+extension W3C.SVG.`2`.Paint.LinearGradient {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -211,7 +211,7 @@ extension SVG_Standard::SVG_Standard.Paint.LinearGradient {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paint.RadialGradient {
+extension W3C.SVG.`2`.Paint.RadialGradient {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -231,7 +231,7 @@ extension SVG_Standard::SVG_Standard.Paint.RadialGradient {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paint.Stop {
+extension W3C.SVG.`2`.Paint.Stop {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -243,7 +243,7 @@ extension SVG_Standard::SVG_Standard.Paint.Stop {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paint.Pattern {
+extension W3C.SVG.`2`.Paint.Pattern {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -263,7 +263,7 @@ extension SVG_Standard::SVG_Standard.Paint.Pattern {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Painting.ClipPath {
+extension W3C.SVG.`2`.Painting.ClipPath {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -274,7 +274,7 @@ extension SVG_Standard::SVG_Standard.Painting.ClipPath {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Painting.Mask {
+extension W3C.SVG.`2`.Painting.Mask {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -290,7 +290,7 @@ extension SVG_Standard::SVG_Standard.Painting.Mask {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Painting.Marker {
+extension W3C.SVG.`2`.Painting.Marker {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -308,7 +308,7 @@ extension SVG_Standard::SVG_Standard.Painting.Marker {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Embedded.Image {
+extension W3C.SVG.`2`.Embedded.Image {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -323,7 +323,7 @@ extension SVG_Standard::SVG_Standard.Embedded.Image {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Embedded.ForeignObject {
+extension W3C.SVG.`2`.Embedded.ForeignObject {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -336,7 +336,7 @@ extension SVG_Standard::SVG_Standard.Embedded.ForeignObject {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Scripting.Switch {
+extension W3C.SVG.`2`.Scripting.Switch {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -369,20 +369,20 @@ extension Geometry.Polygon: SVG.View where Scalar == Double, Space == W3C.SVG.Sp
     }
 }
 
-extension SVG_Standard::SVG_Standard.Shapes.Line: SVG.View {
+extension W3C.SVG.`2`.Shapes.Line: SVG.View {
     public var body: some SVG.View {
         svg
     }
 }
 
-extension SVG_Standard::SVG_Standard.Shapes.Polyline: SVG.View {
+extension W3C.SVG.`2`.Shapes.Polyline: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .points(self.points)
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paths.Path: SVG.View {
+extension W3C.SVG.`2`.Paths.Path: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .d(self.d)
@@ -390,7 +390,7 @@ extension SVG_Standard::SVG_Standard.Paths.Path: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.SVG: SVG.View {
+extension W3C.SVG.`2`.Document.SVG: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("x", self.x?.description)
@@ -402,20 +402,20 @@ extension SVG_Standard::SVG_Standard.Document.SVG: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.Group: SVG.View {
+extension W3C.SVG.`2`.Document.Group: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.Defs: SVG.View {
+extension W3C.SVG.`2`.Document.Defs: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.Symbol: SVG.View {
+extension W3C.SVG.`2`.Document.Symbol: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
@@ -430,7 +430,7 @@ extension SVG_Standard::SVG_Standard.Document.Symbol: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Document.Use: SVG.View {
+extension W3C.SVG.`2`.Document.Use: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .href(self.href?.value)
@@ -441,7 +441,7 @@ extension SVG_Standard::SVG_Standard.Document.Use: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Text.Text: SVG.View {
+extension W3C.SVG.`2`.Text.Text: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) {
             if let textContent = self.content {
@@ -458,7 +458,7 @@ extension SVG_Standard::SVG_Standard.Text.Text: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Text.TSpan: SVG.View {
+extension W3C.SVG.`2`.Text.TSpan: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) {
             if let textContent = self.content {
@@ -475,7 +475,7 @@ extension SVG_Standard::SVG_Standard.Text.TSpan: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paint.LinearGradient: SVG.View {
+extension W3C.SVG.`2`.Paint.LinearGradient: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
@@ -490,7 +490,7 @@ extension SVG_Standard::SVG_Standard.Paint.LinearGradient: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paint.RadialGradient: SVG.View {
+extension W3C.SVG.`2`.Paint.RadialGradient: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
@@ -507,7 +507,7 @@ extension SVG_Standard::SVG_Standard.Paint.RadialGradient: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paint.Stop: SVG.View {
+extension W3C.SVG.`2`.Paint.Stop: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("offset", self.offset?.description)
@@ -516,7 +516,7 @@ extension SVG_Standard::SVG_Standard.Paint.Stop: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Paint.Pattern: SVG.View {
+extension W3C.SVG.`2`.Paint.Pattern: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
@@ -533,7 +533,7 @@ extension SVG_Standard::SVG_Standard.Paint.Pattern: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Painting.ClipPath: SVG.View {
+extension W3C.SVG.`2`.Painting.ClipPath: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
@@ -541,7 +541,7 @@ extension SVG_Standard::SVG_Standard.Painting.ClipPath: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Painting.Mask: SVG.View {
+extension W3C.SVG.`2`.Painting.Mask: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
@@ -554,7 +554,7 @@ extension SVG_Standard::SVG_Standard.Painting.Mask: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Painting.Marker: SVG.View {
+extension W3C.SVG.`2`.Painting.Marker: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
@@ -569,7 +569,7 @@ extension SVG_Standard::SVG_Standard.Painting.Marker: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Embedded.Image: SVG.View {
+extension W3C.SVG.`2`.Embedded.Image: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .x(self.x)
@@ -581,7 +581,7 @@ extension SVG_Standard::SVG_Standard.Embedded.Image: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Embedded.ForeignObject: SVG.View {
+extension W3C.SVG.`2`.Embedded.ForeignObject: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .x(self.x)
@@ -591,7 +591,7 @@ extension SVG_Standard::SVG_Standard.Embedded.ForeignObject: SVG.View {
     }
 }
 
-extension SVG_Standard::SVG_Standard.Scripting.Switch: SVG.View {
+extension W3C.SVG.`2`.Scripting.Switch: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
     }
