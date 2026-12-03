@@ -107,6 +107,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .target(name: "SVG Rendering"),
                 .target(name: "SVG Rendering Test Support"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
             ],
             path: "Tests/SVG Rendering Tests"
         ),

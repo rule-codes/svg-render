@@ -32,34 +32,33 @@ extension SVG.Element {
         context.attributes.forEach { name, value in
             buffer.append(Byte(bitPattern: ASCII.SPACE.sp))
             buffer.append(contentsOf: name.utf8.lazy.map(Byte.init(bitPattern:)))
-            if !value.isEmpty {
-                buffer.append(Byte(bitPattern: ASCII.Character.Graphic.equalsSign))
-                buffer.append(Byte(bitPattern: ASCII.Character.Graphic.quotationMark))
+            // XML has no attribute without a value, so an empty value is written as `=""`.
+            buffer.append(Byte(bitPattern: ASCII.Character.Graphic.equalsSign))
+            buffer.append(Byte(bitPattern: ASCII.Character.Graphic.quotationMark))
 
-                for byte in value.utf8.lazy.map(Byte.init(bitPattern:)) {
-                    switch byte {
-                    case Byte(bitPattern: ASCII.Character.Graphic.quotationMark):
-                        buffer.append(contentsOf: [Byte].SVG.doubleQuotationMark)
+            for byte in value.utf8.lazy.map(Byte.init(bitPattern:)) {
+                switch byte {
+                case Byte(bitPattern: ASCII.Character.Graphic.quotationMark):
+                    buffer.append(contentsOf: [Byte].SVG.doubleQuotationMark)
 
-                    case Byte(bitPattern: ASCII.Character.Graphic.apostrophe):
-                        buffer.append(contentsOf: [Byte].SVG.apostrophe)
+                case Byte(bitPattern: ASCII.Character.Graphic.apostrophe):
+                    buffer.append(contentsOf: [Byte].SVG.apostrophe)
 
-                    case Byte(bitPattern: ASCII.Character.Graphic.ampersand):
-                        buffer.append(contentsOf: [Byte].SVG.ampersand)
+                case Byte(bitPattern: ASCII.Character.Graphic.ampersand):
+                    buffer.append(contentsOf: [Byte].SVG.ampersand)
 
-                    case Byte(bitPattern: ASCII.Character.Graphic.lessThanSign):
-                        buffer.append(contentsOf: [Byte].SVG.lessThan)
+                case Byte(bitPattern: ASCII.Character.Graphic.lessThanSign):
+                    buffer.append(contentsOf: [Byte].SVG.lessThan)
 
-                    case Byte(bitPattern: ASCII.Character.Graphic.greaterThanSign):
-                        buffer.append(contentsOf: [Byte].SVG.greaterThan)
+                case Byte(bitPattern: ASCII.Character.Graphic.greaterThanSign):
+                    buffer.append(contentsOf: [Byte].SVG.greaterThan)
 
-                    default:
-                        buffer.append(byte)
-                    }
+                default:
+                    buffer.append(byte)
                 }
-
-                buffer.append(Byte(bitPattern: ASCII.Character.Graphic.quotationMark))
             }
+
+            buffer.append(Byte(bitPattern: ASCII.Character.Graphic.quotationMark))
         }
         buffer.append(Byte(bitPattern: ASCII.Character.Graphic.greaterThanSign))
 

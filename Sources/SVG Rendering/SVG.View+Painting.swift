@@ -44,6 +44,15 @@ extension SVG.View {
         attribute("stroke-dashoffset", offset.description)
     }
 
+    /// The limit on a sharp miter join, as a ratio of the miter length to the stroke width.
+    public func strokeMiterlimit(_ limit: Double) -> SVG._Attributes<Self> {
+        attribute("stroke-miterlimit", limit)
+    }
+
+    public func vectorEffect(_ effect: SVG_Standard.Painting.VectorEffect) -> SVG._Attributes<Self> {
+        attribute("vector-effect", effect.rawValue)
+    }
+
     public func opacity(_ opacity: SVG_Standard.Types.Opacity) -> SVG._Attributes<Self> {
         attribute("opacity", opacity.description)
     }
