@@ -23,8 +23,6 @@ extension SVG {
 extension SVG.View where Content == Never {
 
     static var unrendered: Never {
-        // swift-linter:disable:next fatal error outside tests
-        // REASON: The only statement of a property of type Never, which the rule exempts since rule-codes/Issues#271; the linter CI runs predates that.
         fatalError("Content is Never and must not be accessed.")
     }
 }
