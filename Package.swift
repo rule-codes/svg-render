@@ -38,19 +38,10 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/ownership-shared",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/hash-table",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/buffer-linear",
-            branch: "main"
-        ),
-        .package(url: "https://github.com/rule-codes/buffer", branch: "main"),
-        .package(url: "https://github.com/rule-codes/buffer-ring", branch: "main"),
+        .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear", "Ring", "Shared"]),
         .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
         .package(url: "https://github.com/rule-codes/memory", branch: "main"),
         .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
@@ -69,17 +60,13 @@ let package = Package(
                 .product(name: "Formatter", package: "formatter"),
                 .product(name: "Space", package: "space"),
                 .product(name: "Dictionary", package: "dictionary"),
-                .product(
-                    name: "Dictionary Ordered",
-                    package: "dictionary"
-                ),
-                .product(name: "Ownership Shared Primitive", package: "ownership-shared"),
+                .product(name: "Dictionary Ordered", package: "dictionary"),
+                .product(name: "Buffer Shared", package: "buffer"),
                 .product(name: "Hash Indexed Primitive", package: "hash-table"),
                 .product(name: "Hash Table Primitive", package: "hash-table"),
-                .product(name: "Buffer Linear Primitive", package: "buffer-linear"),
+                .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Buffer", package: "buffer"),
-                .product(name: "Buffer Linear Bounded Primitive", package: "buffer-linear"),
-                .product(name: "Buffer Ring Primitive", package: "buffer-ring"),
+                .product(name: "Buffer Ring", package: "buffer"),
                 .product(name: "Memory Allocator Pool", package: "memory"),
                 .product(name: "Memory Pool", package: "memory"),
                 .product(name: "Memory Allocator", package: "memory"),
@@ -93,10 +80,7 @@ let package = Package(
             name: "SVG Rendering Test Support",
             dependencies: [
                 .target(name: "SVG Rendering"),
-                .product(
-                    name: "Space Test Support",
-                    package: "space"
-                ),
+                .product(name: "Space Test Support", package: "space"),
             ],
             path: "Tests/Support"
         ),
