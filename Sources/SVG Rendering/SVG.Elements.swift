@@ -96,6 +96,7 @@ extension SVG_Standard::SVG_Standard.Document.SVG {
             .field("width", self.width?.description)
             .field("height", self.height?.description)
             .viewBox(self.viewBox)
+            .preserveAspectRatio(self.preserveAspectRatio)
     }
 }
 
@@ -165,6 +166,9 @@ extension SVG_Standard::SVG_Standard.Text.Text {
         .y(self.y)
         .dx(self.dx)
         .dy(self.dy)
+        .field("rotate", self.rotate?.description)
+        .textLength(self.textLength)
+        .lengthAdjust(self.lengthAdjust)
     }
 }
 
@@ -183,6 +187,9 @@ extension SVG_Standard::SVG_Standard.Text.TSpan {
         .y(self.y)
         .dx(self.dx)
         .dy(self.dy)
+        .field("rotate", self.rotate?.description)
+        .textLength(self.textLength)
+        .lengthAdjust(self.lengthAdjust)
     }
 }
 
@@ -391,6 +398,7 @@ extension SVG_Standard::SVG_Standard.Document.SVG: SVG.View {
             .field("width", self.width?.description)
             .field("height", self.height?.description)
             .viewBox(self.viewBox)
+            .preserveAspectRatio(self.preserveAspectRatio)
     }
 }
 
@@ -444,6 +452,9 @@ extension SVG_Standard::SVG_Standard.Text.Text: SVG.View {
         .y(self.y)
         .dx(self.dx)
         .dy(self.dy)
+        .field("rotate", self.rotate?.description)
+        .textLength(self.textLength)
+        .lengthAdjust(self.lengthAdjust)
     }
 }
 
@@ -458,6 +469,9 @@ extension SVG_Standard::SVG_Standard.Text.TSpan: SVG.View {
         .y(self.y)
         .dx(self.dx)
         .dy(self.dy)
+        .field("rotate", self.rotate?.description)
+        .textLength(self.textLength)
+        .lengthAdjust(self.lengthAdjust)
     }
 }
 

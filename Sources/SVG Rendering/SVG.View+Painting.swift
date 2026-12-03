@@ -53,6 +53,28 @@ extension SVG.View {
         attribute("vector-effect", effect.rawValue)
     }
 
+    /// The order in which fill, stroke and markers are painted; `stroke` first keeps a halo under the fill.
+    public func paintOrder(_ order: SVG_Standard.Painting.PaintOrder) -> SVG._Attributes<Self> {
+        attribute("paint-order", order.description)
+    }
+
+    public func shapeRendering(_ rendering: SVG_Standard.Painting.ShapeRendering) -> SVG._Attributes<Self> {
+        attribute("shape-rendering", rendering.rawValue)
+    }
+
+    public func textRendering(_ rendering: SVG_Standard.Painting.TextRendering) -> SVG._Attributes<Self> {
+        attribute("text-rendering", rendering.rawValue)
+    }
+
+    public func imageRendering(_ rendering: SVG_Standard.Painting.ImageRendering) -> SVG._Attributes<Self> {
+        attribute("image-rendering", rendering.rawValue)
+    }
+
+    /// The colour `currentColor` stands for in this element and its children.
+    public func color(_ color: SVG_Standard.Types.Color) -> SVG._Attributes<Self> {
+        attribute("color", color.description)
+    }
+
     public func opacity(_ opacity: SVG_Standard.Types.Opacity) -> SVG._Attributes<Self> {
         attribute("opacity", opacity.description)
     }
@@ -111,6 +133,50 @@ extension SVG.View {
 
 extension SVG.View {
 
+    public func display(_ display: SVG_Standard.Rendering.Display) -> SVG._Attributes<Self> {
+        attribute("display", display.rawValue)
+    }
+
+    public func visibility(_ visibility: SVG_Standard.Rendering.Visibility) -> SVG._Attributes<Self> {
+        attribute("visibility", visibility.rawValue)
+    }
+
+    public func mixBlendMode(_ mode: SVG_Standard.Rendering.BlendMode) -> SVG._Attributes<Self> {
+        attribute("mix-blend-mode", mode.rawValue)
+    }
+
+    public func isolation(_ isolation: SVG_Standard.Rendering.Isolation) -> SVG._Attributes<Self> {
+        attribute("isolation", isolation.rawValue)
+    }
+
+    public func pointerEvents(_ events: SVG_Standard.Interactivity.PointerEvents) -> SVG._Attributes<Self> {
+        attribute("pointer-events", events.rawValue)
+    }
+
+    public func cursor(_ cursor: SVG_Standard.Interactivity.Cursor) -> SVG._Attributes<Self> {
+        attribute("cursor", cursor.rawValue)
+    }
+}
+
+extension SVG.View {
+
+    /// The colour of an `feFlood` or `feDropShadow`.
+    public func floodColor(_ color: SVG_Standard.Types.Color) -> SVG._Attributes<Self> {
+        attribute("flood-color", color.description)
+    }
+
+    public func floodOpacity(_ opacity: SVG_Standard.Types.Opacity) -> SVG._Attributes<Self> {
+        attribute("flood-opacity", opacity.description)
+    }
+
+    /// The colour of the light of `feDiffuseLighting` and `feSpecularLighting`.
+    public func lightingColor(_ color: SVG_Standard.Types.Color) -> SVG._Attributes<Self> {
+        attribute("lighting-color", color.description)
+    }
+}
+
+extension SVG.View {
+
     public func fontFamily(_ families: SVG_Standard.Text.Font.Family.List) -> SVG._Attributes<Self> {
         attribute("font-family", families.description)
     }
@@ -125,6 +191,22 @@ extension SVG.View {
 
     public func fontStyle(_ style: SVG_Standard.Text.Font.Style) -> SVG._Attributes<Self> {
         attribute("font-style", style.rawValue)
+    }
+
+    public func fontVariant(_ variant: SVG_Standard.Text.Font.Variant) -> SVG._Attributes<Self> {
+        attribute("font-variant", variant.rawValue)
+    }
+
+    public func letterSpacing(_ spacing: SVG_Standard.Text.Spacing) -> SVG._Attributes<Self> {
+        attribute("letter-spacing", spacing.description)
+    }
+
+    public func wordSpacing(_ spacing: SVG_Standard.Text.Spacing) -> SVG._Attributes<Self> {
+        attribute("word-spacing", spacing.description)
+    }
+
+    public func textDecoration(_ decoration: SVG_Standard.Text.Decoration) -> SVG._Attributes<Self> {
+        attribute("text-decoration", decoration.description)
     }
 
     public func textAnchor(_ anchor: SVG_Standard.Text.Anchor) -> SVG._Attributes<Self> {
@@ -142,5 +224,10 @@ extension SVG.View {
         _ names: Name...
     ) -> SVG._Attributes<Self> where Name.RawValue == String {
         attribute("class", names.map(\.rawValue).joined(separator: " "))
+    }
+
+    /// Sets the class attribute from plain names.
+    public func `class`(_ names: String...) -> SVG._Attributes<Self> {
+        attribute("class", names.joined(separator: " "))
     }
 }

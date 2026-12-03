@@ -157,8 +157,8 @@ extension SVG.View {
         attribute("viewBox", value?.description)
     }
 
-    public func preserveAspectRatio(_ value: String?) -> SVG._Attributes<Self> {
-        attribute("preserveAspectRatio", value)
+    public func preserveAspectRatio(_ value: SVG_Standard.Types.PreserveAspectRatio?) -> SVG._Attributes<Self> {
+        attribute("preserveAspectRatio", value?.description)
     }
 
     public func xmlns(_ value: String) -> SVG._Attributes<Self> {

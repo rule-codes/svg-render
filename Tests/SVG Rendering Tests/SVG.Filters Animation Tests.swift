@@ -1,0 +1,186 @@
+import Byte
+import RFC_3987
+import SVG_Rendering_Test_Support
+import Testing
+
+@Suite
+struct `SVG filter, animation, presentation and accessibility Tests` {
+
+    static func render<V: SVG.View>(_ view: V) -> String {
+        String(decoding: [Byte](view), as: UTF8.self)
+    }
+
+    @Test
+    func `a drop shadow filter writes its region and primitives`() {
+        let drawn = Self.render(
+            SVG_Standard.Filters.Filter(id: "shadow", x: .percentage(-10), width: .percentage(120)) {
+                SVG_Standard.Filters.GaussianBlur(in: .sourceAlpha, stdDeviation: 3, result: "blur")
+                SVG_Standard.Filters.Offset(in: "blur", dx: 2, dy: 2, result: "moved")
+                SVG_Standard.Filters.Merge {
+                    SVG_Standard.Filters.MergeNode(in: "moved")
+                    SVG_Standard.Filters.MergeNode(in: .sourceGraphic)
+                }
+            }
+        )
+        #expect(drawn.hasPrefix("<filter "))
+        #expect(drawn.contains(#"id="shadow""#))
+        #expect(drawn.contains(#"x="-10%""#))
+        #expect(drawn.contains(#"width="120%""#))
+        #expect(drawn.contains("<feGaussianBlur "))
+        #expect(drawn.contains(#"in="SourceAlpha""#))
+        #expect(drawn.contains(#"stdDeviation="3""#))
+        #expect(drawn.contains(#"result="blur""#))
+        #expect(drawn.contains(#"<feMergeNode in="SourceGraphic"></feMergeNode>"#))
+        #expect(drawn.hasSuffix("</feMerge></filter>"))
+    }
+
+    @Test
+    func `a component transfer holds one function per channel`() {
+        let drawn = Self.render(
+            SVG_Standard.Filters.ComponentTransfer {
+                SVG_Standard.Filters.FuncR(type: .table, tableValues: [0, 0.5, 1])
+                SVG_Standard.Filters.FuncA(type: .linear, slope: 0.5)
+            }
+        )
+        #expect(drawn.contains(#"<feFuncR "#))
+        #expect(drawn.contains(#"tableValues="0 0.5 1""#))
+        #expect(drawn.contains(#"type="table""#))
+        #expect(drawn.contains(#"<feFuncA "#))
+        #expect(drawn.contains(#"slope="0.5""#))
+    }
+
+    @Test
+    func `a composite writes its operator and coefficients`() {
+        let drawn = Self.render(
+            SVG_Standard.Filters.Composite(in: .sourceGraphic, in2: "noise", operator: .arithmetic, k2: 1, k3: 0.25)
+        )
+        #expect(drawn.contains(#"operator="arithmetic""#))
+        #expect(drawn.contains(#"in2="noise""#))
+        #expect(drawn.contains(#"k3="0.25""#))
+        #expect(!drawn.contains("k1="))
+    }
+
+    @Test
+    func `an animation writes its timing and values`() {
+        let drawn = Self.render(
+            SVG_Standard.Animation.Animate(
+                attributeName: "r",
+                dur: .seconds(2),
+                repeatCount: .indefinite,
+                fill: .freeze,
+                calcMode: .spline,
+                values: "4;8;4",
+                keyTimes: [0, 0.5, 1],
+                keySplines: [.init(0.42, 0, 0.58, 1), .init(0.42, 0, 0.58, 1)]
+            )
+        )
+        #expect(drawn.hasPrefix("<animate "))
+        #expect(drawn.contains(#"attributeName="r""#))
+        #expect(drawn.contains(#"dur="2s""#))
+        #expect(drawn.contains(#"repeatCount="indefinite""#))
+        #expect(drawn.contains(#"fill="freeze""#))
+        #expect(drawn.contains(#"values="4;8;4""#))
+        #expect(drawn.contains(#"keyTimes="0;0.5;1""#))
+        #expect(drawn.contains(#"keySplines="0.42 0 0.58 1;0.42 0 0.58 1""#))
+    }
+
+    @Test
+    func `a motion follows the path its mpath names`() throws {
+        let track = try IETF.RFC.`3987`.IRI.Reference("#track")
+        let drawn = Self.render(
+            SVG_Standard.Animation.AnimateMotion(rotate: .auto, dur: .seconds(4)) {
+                SVG_Standard.Animation.MPath(href: track)
+            }
+        )
+        #expect(drawn.contains(#"rotate="auto""#))
+        #expect(drawn.contains(##"<mpath href="#track"></mpath>"##))
+    }
+
+    @Test
+    func `a transform animation and a set write their own attributes`() {
+        let turn = Self.render(
+            SVG_Standard.Animation.AnimateTransform(attributeName: "transform", type: .rotate, dur: .seconds(1), from: "0 50 50", to: "360 50 50")
+        )
+        #expect(turn.contains(#"type="rotate""#))
+        #expect(turn.contains(#"from="0 50 50""#))
+        let set = Self.render(SVG_Standard.Animation.Set(attributeName: "visibility", to: "hidden", begin: "click"))
+        #expect(set.contains(#"to="hidden""#))
+        #expect(set.contains(#"begin="click""#))
+    }
+
+    @Test
+    func `the presentation properties write their values`() {
+        let drawn = Self.render(
+            SVG.Element(tag: "text") { SVG.Empty() }
+                .paintOrder(.init(.stroke))
+                .letterSpacing(.length(.em(0.1)))
+                .textDecoration(.underline)
+                .fontVariant(.smallCaps)
+                .pointerEvents(.none)
+                .cursor(.pointer)
+                .mixBlendMode(.multiply)
+                .isolation(.isolate)
+                .display(.none)
+                .visibility(.hidden)
+                .shapeRendering(.crispEdges)
+                .color(.named("red"))
+        )
+        #expect(drawn.contains(#"paint-order="stroke""#))
+        #expect(drawn.contains(#"letter-spacing="0.1em""#))
+        #expect(drawn.contains(#"text-decoration="underline""#))
+        #expect(drawn.contains(#"font-variant="small-caps""#))
+        #expect(drawn.contains(#"pointer-events="none""#))
+        #expect(drawn.contains(#"cursor="pointer""#))
+        #expect(drawn.contains(#"mix-blend-mode="multiply""#))
+        #expect(drawn.contains(#"isolation="isolate""#))
+        #expect(drawn.contains(#"display="none""#))
+        #expect(drawn.contains(#"visibility="hidden""#))
+        #expect(drawn.contains(#"shape-rendering="crispEdges""#))
+        #expect(drawn.contains(#"color="red""#))
+    }
+
+    @Test
+    func `the accessibility attributes and a plain class are written`() {
+        let drawn = Self.render(
+            SVG.Element(tag: "svg") { SVG.Empty() }
+                .role(.graphicsDocument)
+                .ariaLabel("Sales by month")
+                .ariaDescribedBy("desc", "note")
+                .ariaHidden(false)
+                .aria("live", "polite")
+                .lang("nl")
+                .tabindex(0)
+                .class("chart", "wide")
+        )
+        #expect(drawn.contains(#"role="graphics-document""#))
+        #expect(drawn.contains(#"aria-label="Sales by month""#))
+        #expect(drawn.contains(#"aria-describedby="desc note""#))
+        #expect(drawn.contains(#"aria-hidden="false""#))
+        #expect(drawn.contains(#"aria-live="polite""#))
+        #expect(drawn.contains(#"lang="nl""#))
+        #expect(drawn.contains(#"tabindex="0""#))
+        #expect(drawn.contains(#"class="chart wide""#))
+    }
+
+    @Test
+    func `preserveAspectRatio is typed on the root and on images`() throws {
+        let root = Self.render(SVG_Standard.Document.SVG(preserveAspectRatio: .xMidYMidSlice))
+        #expect(root.contains(#"preserveAspectRatio="xMidYMid slice""#))
+        let image = Self.render(
+            SVG_Standard.Embedded.Image(href: try IETF.RFC.`3987`.IRI.Reference("a.png"), preserveAspectRatio: .stretch)
+        )
+        #expect(image.contains(#"preserveAspectRatio="none""#))
+    }
+
+    @Test
+    func `text writes its rotate, textLength and lengthAdjust fields`() {
+        let drawn = Self.render(
+            SVG_Standard.Text.Text(rotate: [0, 15, 30], textLength: 120, lengthAdjust: .spacingAndGlyphs, content: "abc")
+        )
+        #expect(drawn.contains(#"rotate="0 15 30""#))
+        #expect(drawn.contains(#"textLength="120""#))
+        #expect(drawn.contains(#"lengthAdjust="spacingAndGlyphs""#))
+        let span = Self.render(SVG_Standard.Text.TSpan(rotate: [90], content: "x"))
+        #expect(span.contains(#"rotate="90""#))
+    }
+}
