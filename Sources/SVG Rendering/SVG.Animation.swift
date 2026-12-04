@@ -41,7 +41,7 @@ extension W3C.SVG.`2`.Animation.Set: SVG.View {
     }
 }
 
-extension W3C.SVG.`2`.Animation.AnimateMotion {
+extension W3C.SVG.`2`.Animation.Motion {
 
     /// The motion holding `content`, such as the `mpath` it follows.
     public func callAsFunction<Content: SVG.View>(
@@ -57,13 +57,13 @@ extension W3C.SVG.`2`.Animation.AnimateMotion {
     }
 }
 
-extension W3C.SVG.`2`.Animation.AnimateMotion: SVG.View {
+extension W3C.SVG.`2`.Animation.Motion: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
 }
 
-extension W3C.SVG.`2`.Animation.AnimateTransform {
+extension W3C.SVG.`2`.Animation.Transform {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -77,7 +77,7 @@ extension W3C.SVG.`2`.Animation.AnimateTransform {
     }
 }
 
-extension W3C.SVG.`2`.Animation.AnimateTransform: SVG.View {
+extension W3C.SVG.`2`.Animation.Transform: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }

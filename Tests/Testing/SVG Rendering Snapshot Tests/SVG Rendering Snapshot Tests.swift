@@ -98,7 +98,7 @@ extension SVG.Test.Snapshot {
                 W3C.SVG.`2`.Document.SVG(
                     width: .number(200),
                     height: .number(100),
-                    viewBox: W3C.SVG.`2`.Types.ViewBox(minX: 0, minY: 0, width: 200, height: 100)
+                    viewBox: W3C.SVG.`2`.Types.View.Box(minX: 0, minY: 0, width: 200, height: 100)
                 )()
             },
             matches: {
@@ -376,7 +376,7 @@ extension SVG.Test.Snapshot {
                 W3C.SVG.`2`.Document.SVG(
                     width: .number(200),
                     height: .number(200),
-                    viewBox: W3C.SVG.`2`.Types.ViewBox(minX: 0, minY: 0, width: 200, height: 200)
+                    viewBox: W3C.SVG.`2`.Types.View.Box(minX: 0, minY: 0, width: 200, height: 200)
                 ) {
                     W3C.SVG.`2`.Shapes.Circle(cx: 100, cy: 100, r: 50)()
                         .fill(.named("blue"))

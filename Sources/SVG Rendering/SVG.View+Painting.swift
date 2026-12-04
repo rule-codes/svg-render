@@ -54,7 +54,7 @@ extension SVG.View {
     }
 
     /// The order in which fill, stroke and markers are painted; `stroke` first keeps a halo under the fill.
-    public func paintOrder(_ order: W3C.SVG.`2`.Painting.PaintOrder) -> SVG._Attributes<Self> {
+    public func paintOrder(_ order: W3C.SVG.`2`.Painting.Order) -> SVG._Attributes<Self> {
         attribute("paint-order", order.description)
     }
 

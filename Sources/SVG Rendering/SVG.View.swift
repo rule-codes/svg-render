@@ -153,11 +153,11 @@ extension SVG.View {
 
 extension SVG.View {
 
-    public func viewBox(_ value: W3C.SVG.`2`.Types.ViewBox?) -> SVG._Attributes<Self> {
+    public func viewBox(_ value: W3C.SVG.`2`.Types.View.Box?) -> SVG._Attributes<Self> {
         attribute("viewBox", value?.description)
     }
 
-    public func preserveAspectRatio(_ value: W3C.SVG.`2`.Types.PreserveAspectRatio?) -> SVG._Attributes<Self> {
+    public func preserveAspectRatio(_ value: W3C.SVG.`2`.Types.Fit?) -> SVG._Attributes<Self> {
         attribute("preserveAspectRatio", value?.description)
     }
 

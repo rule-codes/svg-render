@@ -2,8 +2,7 @@ import Dictionary_Ordered
 import Formatter
 public import W3C_SVG
 
-extension Geometry.Ball.SVGContext: SVG.View
-where Scalar == Double, Space == W3C.SVG.Space, N == 2 {
+extension W3C.SVG.Context.Circle: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: "circle") { SVG.Empty() }
             .cx(circle.cx)
@@ -32,8 +31,7 @@ where Scalar == Double, Space == W3C.SVG.Space, N == 2 {
     }
 }
 
-extension Geometry.Orthotope.SVGContext: SVG.View
-where Scalar == Double, Space == W3C.SVG.Space, N == 2 {
+extension W3C.SVG.Context.Rectangle: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: "rect") { SVG.Empty() }
             .x(rectangle.x)
@@ -71,8 +69,7 @@ where Scalar == Double, Space == W3C.SVG.Space, N == 2 {
     }
 }
 
-extension Geometry.Ellipse.SVGContext: SVG.View
-where Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Ellipse: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: "ellipse") { SVG.Empty() }
             .cx(ellipse.center.x)
@@ -117,8 +114,7 @@ extension W3C.SVG.Context.Segment: SVG.View {
     }
 }
 
-extension Geometry.Polygon.SVGContext: SVG.View
-where Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Polygon: SVG.View {
     public var body: some SVG.View {
         let el = element
         return SVG.Element(tag: "polygon") { SVG.Empty() }
@@ -138,8 +134,7 @@ where Scalar == Double, Space == W3C.SVG.Space {
     }
 }
 
-extension Geometry.Path.SVGContext: SVG.View
-where Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Path: SVG.View {
     public var body: some SVG.View {
         let el = element
         return SVG.Element(tag: "path") { SVG.Empty() }

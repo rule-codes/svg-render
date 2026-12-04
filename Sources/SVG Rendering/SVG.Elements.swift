@@ -193,7 +193,7 @@ extension W3C.SVG.`2`.Text.TSpan {
     }
 }
 
-extension W3C.SVG.`2`.Paint.LinearGradient {
+extension W3C.SVG.`2`.Paint.Gradient.Linear {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -211,7 +211,7 @@ extension W3C.SVG.`2`.Paint.LinearGradient {
     }
 }
 
-extension W3C.SVG.`2`.Paint.RadialGradient {
+extension W3C.SVG.`2`.Paint.Gradient.Radial {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -263,7 +263,7 @@ extension W3C.SVG.`2`.Paint.Pattern {
     }
 }
 
-extension W3C.SVG.`2`.Painting.ClipPath {
+extension W3C.SVG.`2`.Painting.Clip {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -371,7 +371,7 @@ extension Geometry.Polygon: SVG.View where Scalar == Double, Space == W3C.SVG.Sp
 
 extension W3C.SVG.`2`.Shapes.Line: SVG.View {
     public var body: some SVG.View {
-        svg
+        segment.svg
     }
 }
 
@@ -475,7 +475,7 @@ extension W3C.SVG.`2`.Text.TSpan: SVG.View {
     }
 }
 
-extension W3C.SVG.`2`.Paint.LinearGradient: SVG.View {
+extension W3C.SVG.`2`.Paint.Gradient.Linear: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
@@ -490,7 +490,7 @@ extension W3C.SVG.`2`.Paint.LinearGradient: SVG.View {
     }
 }
 
-extension W3C.SVG.`2`.Paint.RadialGradient: SVG.View {
+extension W3C.SVG.`2`.Paint.Gradient.Radial: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
@@ -533,7 +533,7 @@ extension W3C.SVG.`2`.Paint.Pattern: SVG.View {
     }
 }
 
-extension W3C.SVG.`2`.Painting.ClipPath: SVG.View {
+extension W3C.SVG.`2`.Painting.Clip: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)

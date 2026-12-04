@@ -52,7 +52,7 @@ struct `SVG link, view, style, script and textPath Tests` {
     @Test
     func `a text path is written camel-cased, with its text and keywords`() throws {
         let drawn = Self.render(
-            W3C.SVG.`2`.Text.TextPath(
+            W3C.SVG.`2`.Text.Path(
                 href: try IETF.RFC.`3987`.IRI.Reference("#curve"),
                 startOffset: .percentage(50),
                 side: .right,

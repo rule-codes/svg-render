@@ -42,7 +42,7 @@ extension W3C.SVG.`2`.Filters.Blend: SVG.View {
     }
 }
 
-extension W3C.SVG.`2`.Filters.ColorMatrix {
+extension W3C.SVG.`2`.Filters.Color.Matrix {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -55,7 +55,7 @@ extension W3C.SVG.`2`.Filters.ColorMatrix {
     }
 }
 
-extension W3C.SVG.`2`.Filters.ColorMatrix: SVG.View {
+extension W3C.SVG.`2`.Filters.Color.Matrix: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
@@ -112,8 +112,8 @@ extension W3C.SVG.`2`.Filters.ConvolveMatrix {
             .field("kernelMatrix", self.kernelMatrix?.description)
             .attribute("divisor", self.divisor)
             .attribute("bias", self.bias)
-            .field("targetX", self.targetX.map { String($0) })
-            .field("targetY", self.targetY.map { String($0) })
+            .field("targetX", self.targetX.map(\.description))
+            .field("targetY", self.targetY.map(\.description))
             .field("edgeMode", self.edgeMode?.rawValue)
             .field("preserveAlpha", self.preserveAlpha.map { $0 ? "true" : "false" })
             .field("result", self.result)
@@ -415,7 +415,7 @@ extension W3C.SVG.`2`.Filters.Turbulence {
     ) -> some SVG.View {
         SVG.Element(tag: Self.tagName) { content() }
             .field("baseFrequency", self.baseFrequency?.description)
-            .field("numOctaves", self.numOctaves.map { String($0) })
+            .field("numOctaves", self.numOctaves.map(\.description))
             .attribute("seed", self.seed)
             .field("stitchTiles", self.stitchTiles?.rawValue)
             .field("type", self.type?.rawValue)
@@ -429,7 +429,7 @@ extension W3C.SVG.`2`.Filters.Turbulence: SVG.View {
     }
 }
 
-extension W3C.SVG.`2`.Filters.TransferFunction {
+extension W3C.SVG.`2`.Filters.Function {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -445,7 +445,7 @@ extension W3C.SVG.`2`.Filters.TransferFunction {
     }
 }
 
-extension W3C.SVG.`2`.Filters.TransferFunction: SVG.View {
+extension W3C.SVG.`2`.Filters.Function: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }
