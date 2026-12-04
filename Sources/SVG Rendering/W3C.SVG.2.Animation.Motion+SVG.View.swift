@@ -2,7 +2,7 @@ import Dictionary_Ordered
 import RFC_3987
 public import W3C_SVG
 
-extension W3C.SVG.`2`.Animation.AnimateMotion {
+extension W3C.SVG.`2`.Animation.Motion {
 
     /// The motion holding `content`, such as the `mpath` it follows.
     public func callAsFunction<Content: SVG.View>(
@@ -18,7 +18,7 @@ extension W3C.SVG.`2`.Animation.AnimateMotion {
     }
 }
 
-extension W3C.SVG.`2`.Animation.AnimateMotion: SVG.View {
+extension W3C.SVG.`2`.Animation.Motion: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }

@@ -2,8 +2,7 @@ import Dictionary_Ordered
 import Formatter
 public import W3C_SVG
 
-extension Geometry.Orthotope.SVGContext: SVG.View
-where Scalar == Double, Space == W3C.SVG.Space, N == 2 {
+extension W3C.SVG.Context.Rectangle: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: "rect") { SVG.Empty() }
             .x(rectangle.x)

@@ -1,7 +1,7 @@
 import RFC_3987
 public import W3C_SVG
 
-extension W3C.SVG.`2`.Filters.TransferFunction {
+extension W3C.SVG.`2`.Filters.Function {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -17,7 +17,7 @@ extension W3C.SVG.`2`.Filters.TransferFunction {
     }
 }
 
-extension W3C.SVG.`2`.Filters.TransferFunction: SVG.View {
+extension W3C.SVG.`2`.Filters.Function: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }

@@ -2,12 +2,13 @@ import Dictionary_Ordered
 import Formatter
 public import W3C_SVG
 
-extension Geometry.Path.SVGContext: SVG.View
-where Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Ellipse: SVG.View {
     public var body: some SVG.View {
-        let el = element
-        return SVG.Element(tag: "path") { SVG.Empty() }
-            .d(el.d)
+        SVG.Element(tag: "ellipse") { SVG.Empty() }
+            .cx(ellipse.center.x)
+            .cy(ellipse.center.y)
+            .rx(W3C.SVG.`2`.Width(ellipse.semiMajor.underlying))
+            .ry(W3C.SVG.`2`.Height(ellipse.semiMinor.underlying))
     }
 
     public func translated(by vector: W3C.SVG.`2`.Vector) -> some SVG.View {

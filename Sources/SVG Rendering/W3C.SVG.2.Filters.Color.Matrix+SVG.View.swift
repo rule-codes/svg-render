@@ -1,22 +1,20 @@
-import Dictionary_Ordered
 import RFC_3987
 public import W3C_SVG
 
-extension W3C.SVG.`2`.Animation.AnimateTransform {
+extension W3C.SVG.`2`.Filters.Color.Matrix {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
     ) -> some SVG.View {
         SVG.Element(tag: Self.tagName) { content() }
-            .field("attributeName", self.attributeName)
+            .field("in", self.in?.description)
             .field("type", self.type.map(SVG.spelling(of:)))
-            .href(self.href?.value)
-            .timing(self.timing)
-            .values(self.values)
+            .field("values", self.values?.description)
+            .field("result", self.result)
     }
 }
 
-extension W3C.SVG.`2`.Animation.AnimateTransform: SVG.View {
+extension W3C.SVG.`2`.Filters.Color.Matrix: SVG.View {
     public var body: some SVG.View {
         self { SVG.Empty() }
     }

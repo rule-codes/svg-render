@@ -88,7 +88,7 @@ struct `Vocabulary Tests` {
     func `a motion follows the path its mpath names`() throws {
         let track = try IETF.RFC.`3987`.IRI.Reference("#track")
         let drawn = render(
-            W3C.SVG.`2`.Animation.AnimateMotion(rotate: .auto, dur: .seconds(4)) {
+            W3C.SVG.`2`.Animation.Motion(rotate: .auto, dur: .seconds(4)) {
                 W3C.SVG.`2`.Animation.MPath(href: track)
             }
         )
@@ -99,7 +99,7 @@ struct `Vocabulary Tests` {
     @Test
     func `a transform animation and a set write their own attributes`() {
         let turn = render(
-            W3C.SVG.`2`.Animation.AnimateTransform(attributeName: "transform", type: .rotate, dur: .seconds(1), from: "0 50 50", to: "360 50 50")
+            W3C.SVG.`2`.Animation.Transform(attributeName: "transform", type: .rotate, dur: .seconds(1), from: "0 50 50", to: "360 50 50")
         )
         #expect(turn.contains(#"type="rotate""#))
         #expect(turn.contains(#"from="0 50 50""#))

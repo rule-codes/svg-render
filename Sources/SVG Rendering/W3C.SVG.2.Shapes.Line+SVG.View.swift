@@ -18,6 +18,6 @@ extension W3C.SVG.`2`.Shapes.Line {
 
 extension W3C.SVG.`2`.Shapes.Line: SVG.View {
     public var body: some SVG.View {
-        svg
+        segment.svg
     }
 }

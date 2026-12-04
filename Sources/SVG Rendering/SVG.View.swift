@@ -156,13 +156,13 @@ extension SVG.View {
 
     // swift-linter:disable:next compound identifier
     // REASON: the name spells the SVG 2 attribute `viewBox`.
-    public func viewBox(_ value: W3C.SVG.`2`.Types.ViewBox?) -> SVG._Attributes<Self> {
+    public func viewBox(_ value: W3C.SVG.`2`.Types.View.Box?) -> SVG._Attributes<Self> {
         attribute("viewBox", value?.description)
     }
 
     // swift-linter:disable:next compound identifier
     // REASON: the name spells the SVG 2 attribute `preserveAspectRatio`.
-    public func preserveAspectRatio(_ value: W3C.SVG.`2`.Types.PreserveAspectRatio?) -> SVG._Attributes<Self> {
+    public func preserveAspectRatio(_ value: W3C.SVG.`2`.Types.Fit?) -> SVG._Attributes<Self> {
         attribute("preserveAspectRatio", value?.description)
     }
 
@@ -435,7 +435,7 @@ extension SVG.View {
     // swift-linter:disable:next compound identifier
     // REASON: the name spells the SVG 2 attribute `paint-order`.
     /// The order in which fill, stroke and markers are painted; `stroke` first keeps a halo under the fill.
-    public func paintOrder(_ order: W3C.SVG.`2`.Painting.PaintOrder) -> SVG._Attributes<Self> {
+    public func paintOrder(_ order: W3C.SVG.`2`.Painting.Order) -> SVG._Attributes<Self> {
         attribute("paint-order", order.description)
     }
 

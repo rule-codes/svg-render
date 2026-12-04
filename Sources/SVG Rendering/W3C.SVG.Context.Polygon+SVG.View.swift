@@ -2,8 +2,7 @@ import Dictionary_Ordered
 import Formatter
 public import W3C_SVG
 
-extension Geometry.Polygon.SVGContext: SVG.View
-where Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Polygon: SVG.View {
     public var body: some SVG.View {
         let el = element
         return SVG.Element(tag: "polygon") { SVG.Empty() }

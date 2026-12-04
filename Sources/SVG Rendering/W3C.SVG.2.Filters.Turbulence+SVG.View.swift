@@ -8,7 +8,7 @@ extension W3C.SVG.`2`.Filters.Turbulence {
     ) -> some SVG.View {
         SVG.Element(tag: Self.tagName) { content() }
             .field("baseFrequency", self.baseFrequency?.description)
-            .field("numOctaves", self.numOctaves.map { String($0) })
+            .field("numOctaves", self.numOctaves.map(\.description))
             .attribute("seed", self.seed)
             .field("stitchTiles", self.stitchTiles.map(SVG.spelling(of:)))
             .field("type", self.type.map(SVG.spelling(of:)))

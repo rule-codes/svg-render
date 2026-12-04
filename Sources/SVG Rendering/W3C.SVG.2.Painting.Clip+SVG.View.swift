@@ -3,7 +3,7 @@ import Formatter
 import RFC_3987
 public import W3C_SVG
 
-extension W3C.SVG.`2`.Painting.ClipPath {
+extension W3C.SVG.`2`.Painting.Clip {
 
     public func callAsFunction<Content: SVG.View>(
         @SVG.Builder _ content: () -> Content = { SVG.Empty() }
@@ -14,7 +14,7 @@ extension W3C.SVG.`2`.Painting.ClipPath {
     }
 }
 
-extension W3C.SVG.`2`.Painting.ClipPath: SVG.View {
+extension W3C.SVG.`2`.Painting.Clip: SVG.View {
     public var body: some SVG.View {
         SVG.Element(tag: Self.tagName) { SVG.Empty() }
             .field("id", self.id)
