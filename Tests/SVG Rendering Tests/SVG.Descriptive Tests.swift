@@ -1,17 +1,17 @@
 import Byte
-import SVG_Rendering_Test_Support
+import SVG_Rendering
 import Testing
 
-@Suite
-struct `SVG descriptive element Tests` {
+private func render(_ view: some SVG.View) -> String {
+    String(decoding: [Byte](view), as: UTF8.self)
+}
 
-    static func render<V: SVG.View>(_ view: V) -> String {
-        String(decoding: [Byte](view), as: UTF8.self)
-    }
+@Suite
+struct `Descriptive Tests` {
 
     @Test
     func `a title is the first child of the root, with its text escaped`() {
-        let drawn = Self.render(
+        let drawn = render(
             W3C.SVG.`2`.Document.SVG(width: 10, height: 10) {
                 W3C.SVG.`2`.Document.Title("Tom & Jerry <logo>")
                 W3C.SVG.`2`.Document.Description("A cat chasing a mouse")
@@ -26,7 +26,7 @@ struct `SVG descriptive element Tests` {
 
     @Test
     func `metadata holds builder content`() {
-        let drawn = Self.render(
+        let drawn = render(
             W3C.SVG.`2`.Document.Metadata(id: "meta") {
                 SVG.Element(tag: "rdf:RDF") { SVG.Empty() }
             }
@@ -37,15 +37,15 @@ struct `SVG descriptive element Tests` {
     }
 }
 
-extension `SVG descriptive element Tests` {
+extension `Descriptive Tests` {
     @Test
     func `an element writes its own fields in the same order as the modifiers`() {
         #expect(
-            Self.render(W3C.SVG.`2`.Paint.Stop(offset: 0, stopColor: .named("white"), stopOpacity: 1))
+            render(W3C.SVG.`2`.Paint.Stop(offset: 0, stopColor: .named("white"), stopOpacity: 1))
                 == #"<stop stop-opacity="1" stop-color="white" offset="0"></stop>"#
         )
         #expect(
-            Self.render(W3C.SVG.`2`.Document.SVG(width: 10, height: 20))
+            render(W3C.SVG.`2`.Document.SVG(width: 10, height: 20))
                 == #"<svg height="20" width="10"></svg>"#
         )
     }

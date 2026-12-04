@@ -1,10 +1,12 @@
 import Byte
-import SVG_Rendering_Test_Support
+import SVG_Rendering
 import Testing
 
-enum `SVG.Empty Tests` {}
+private func render(_ view: some SVG.View) -> String {
+    String(decoding: [Byte](view), as: UTF8.self)
+}
 
-extension `SVG.Empty Tests` {
+extension SVG.Empty {
     @Suite struct Test {
         @Suite struct Unit {
 
@@ -25,8 +27,8 @@ extension `SVG.Empty Tests` {
     }
 }
 
-extension `SVG.Empty Tests`.Test {
-    @Suite struct EdgeCase {
+extension SVG.Empty.Test {
+    @Suite struct `Edge Case` {
 
         @Test
         func `multiple empties compose to empty`() {

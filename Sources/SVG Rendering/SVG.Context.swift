@@ -1,5 +1,6 @@
 public import Buffer
 public import Buffer_Linear
+public import Buffer_Shared
 public import Byte
 public import Dictionary
 public import Dictionary_Ordered
@@ -7,7 +8,6 @@ public import Hash_Indexed_Primitive
 public import Hash_Table_Primitive
 public import Memory
 public import Memory_Allocator
-public import Buffer_Shared
 import Renderer
 public import Storage
 
@@ -18,7 +18,7 @@ extension SVG {
 
         public let configuration: SVG.Context.Configuration
 
-        public var currentIndentation: [Byte]
+        public var indentation: [Byte]
     }
 }
 
@@ -26,11 +26,8 @@ extension SVG.Context {
     public init(_ configuration: Configuration = .default) {
         self.attributes = .init()
         self.configuration = configuration
-        self.currentIndentation = []
+        self.indentation = []
     }
-}
-
-extension SVG.Context {
 }
 
 extension SVG.Context.Configuration {
@@ -40,37 +37,19 @@ extension SVG.Context.Configuration {
 
 extension SVG.Context {
     @inlinable
-    public func appendNewline<Buffer: RangeReplaceableCollection>(
-        into buffer: inout Buffer
-    ) where Buffer.Element == Byte {
-        if !configuration.newline.isEmpty {
-            buffer.append(contentsOf: configuration.newline)
-        }
-    }
-
-    @inlinable
     public func indented() -> SVG.Context {
         var copy = self
-        copy.currentIndentation.append(contentsOf: configuration.indentation)
+        copy.indentation.append(contentsOf: configuration.indentation)
         return copy
     }
 
     @inlinable
     public func outdented() -> SVG.Context {
         var copy = self
-        if copy.currentIndentation.count >= configuration.indentation.count {
-            copy.currentIndentation.removeLast(configuration.indentation.count)
+        if copy.indentation.count >= configuration.indentation.count {
+            copy.indentation.removeLast(configuration.indentation.count)
         }
         return copy
-    }
-
-    @inlinable
-    public func appendIndentation<Buffer: RangeReplaceableCollection>(
-        into buffer: inout Buffer
-    ) where Buffer.Element == Byte {
-        if !configuration.indentation.isEmpty && !currentIndentation.isEmpty {
-            buffer.append(contentsOf: currentIndentation)
-        }
     }
 }
 

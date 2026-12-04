@@ -21,10 +21,10 @@ extension SVG.Element {
         into buffer: inout Buffer,
         context: inout SVG.Context
     ) where Buffer.Element == Byte {
-        if !context.currentIndentation.isEmpty {
+        if !context.indentation.isEmpty {
             buffer.append(contentsOf: context.configuration.newline)
         }
-        buffer.append(contentsOf: context.currentIndentation)
+        buffer.append(contentsOf: context.indentation)
 
         buffer.append(Byte(bitPattern: ASCII.Character.Graphic.lessThanSign))
         buffer.append(contentsOf: svg.tag.utf8.lazy.map(Byte.init(bitPattern:)))
@@ -32,26 +32,25 @@ extension SVG.Element {
         context.attributes.forEach { name, value in
             buffer.append(Byte(bitPattern: ASCII.SPACE.sp))
             buffer.append(contentsOf: name.utf8.lazy.map(Byte.init(bitPattern:)))
-            // XML has no attribute without a value, so an empty value is written as `=""`.
             buffer.append(Byte(bitPattern: ASCII.Character.Graphic.equalsSign))
             buffer.append(Byte(bitPattern: ASCII.Character.Graphic.quotationMark))
 
             for byte in value.utf8.lazy.map(Byte.init(bitPattern:)) {
                 switch byte {
                 case Byte(bitPattern: ASCII.Character.Graphic.quotationMark):
-                    buffer.append(contentsOf: [Byte].SVG.doubleQuotationMark)
+                    buffer.append(contentsOf: SVG.Escape.quotation)
 
                 case Byte(bitPattern: ASCII.Character.Graphic.apostrophe):
-                    buffer.append(contentsOf: [Byte].SVG.apostrophe)
+                    buffer.append(contentsOf: SVG.Escape.apostrophe)
 
                 case Byte(bitPattern: ASCII.Character.Graphic.ampersand):
-                    buffer.append(contentsOf: [Byte].SVG.ampersand)
+                    buffer.append(contentsOf: SVG.Escape.ampersand)
 
                 case Byte(bitPattern: ASCII.Character.Graphic.lessThanSign):
-                    buffer.append(contentsOf: [Byte].SVG.lessThan)
+                    buffer.append(contentsOf: SVG.Escape.less)
 
                 case Byte(bitPattern: ASCII.Character.Graphic.greaterThanSign):
-                    buffer.append(contentsOf: [Byte].SVG.greaterThan)
+                    buffer.append(contentsOf: SVG.Escape.greater)
 
                 default:
                     buffer.append(byte)
@@ -64,18 +63,18 @@ extension SVG.Element {
 
         if let content = svg.content {
             let oldAttributes = context.attributes
-            let oldIndentation = context.currentIndentation
+            let oldIndentation = context.indentation
             defer {
                 context.attributes = oldAttributes
-                context.currentIndentation = oldIndentation
+                context.indentation = oldIndentation
             }
             context.attributes.removeAll()
-            context.currentIndentation += context.configuration.indentation
+            context.indentation += context.configuration.indentation
             Content._render(content, into: &buffer, context: &context)
         }
 
         buffer.append(contentsOf: context.configuration.newline)
-        buffer.append(contentsOf: context.currentIndentation)
+        buffer.append(contentsOf: context.indentation)
         buffer.append(Byte(bitPattern: ASCII.Character.Graphic.lessThanSign))
         buffer.append(Byte(bitPattern: ASCII.Character.Graphic.slant))
         buffer.append(contentsOf: svg.tag.utf8.lazy.map(Byte.init(bitPattern:)))
@@ -86,49 +85,3 @@ extension SVG.Element {
 }
 
 extension SVG.Element: Sendable where Content: Sendable {}
-
-extension [Byte] {
-    public enum SVG {}
-}
-
-extension [Byte].SVG {
-    public static let doubleQuotationMark: [Byte] = [
-        Byte(bitPattern: ASCII.Character.Graphic.ampersand),
-        Byte(bitPattern: ASCII.Character.Graphic.q),
-        Byte(bitPattern: ASCII.Character.Graphic.u),
-        Byte(bitPattern: ASCII.Character.Graphic.o),
-        Byte(bitPattern: ASCII.Character.Graphic.t),
-        Byte(bitPattern: ASCII.Character.Graphic.semicolon),
-    ]
-
-    public static let apostrophe: [Byte] = [
-        Byte(bitPattern: ASCII.Character.Graphic.ampersand),
-        Byte(bitPattern: ASCII.Character.Graphic.a),
-        Byte(bitPattern: ASCII.Character.Graphic.p),
-        Byte(bitPattern: ASCII.Character.Graphic.o),
-        Byte(bitPattern: ASCII.Character.Graphic.s),
-        Byte(bitPattern: ASCII.Character.Graphic.semicolon),
-    ]
-
-    public static let ampersand: [Byte] = [
-        Byte(bitPattern: ASCII.Character.Graphic.ampersand),
-        Byte(bitPattern: ASCII.Character.Graphic.a),
-        Byte(bitPattern: ASCII.Character.Graphic.m),
-        Byte(bitPattern: ASCII.Character.Graphic.p),
-        Byte(bitPattern: ASCII.Character.Graphic.semicolon),
-    ]
-
-    public static let lessThan: [Byte] = [
-        Byte(bitPattern: ASCII.Character.Graphic.ampersand),
-        Byte(bitPattern: ASCII.Character.Graphic.l),
-        Byte(bitPattern: ASCII.Character.Graphic.t),
-        Byte(bitPattern: ASCII.Character.Graphic.semicolon),
-    ]
-
-    public static let greaterThan: [Byte] = [
-        Byte(bitPattern: ASCII.Character.Graphic.ampersand),
-        Byte(bitPattern: ASCII.Character.Graphic.g),
-        Byte(bitPattern: ASCII.Character.Graphic.t),
-        Byte(bitPattern: ASCII.Character.Graphic.semicolon),
-    ]
-}

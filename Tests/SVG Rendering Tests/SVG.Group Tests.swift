@@ -1,50 +1,47 @@
 import Byte
-import SVG_Rendering_Test_Support
+import SVG_Rendering
 import Testing
 
-enum SVGGroupTests {
+private func render(_ view: some SVG.View) -> String {
+    String(decoding: [Byte](view), as: UTF8.self)
+}
 
-    static func render(_ view: some SVG.View) -> String {
-        String(decoding: [Byte](view), as: UTF8.self)
-    }
+@Suite struct `Group Tests` {
+    @Suite struct Unit {
 
-    @Suite struct Test {
-        @Suite struct Unit {
-
-            @Test
-            func `composes children sequentially`() {
-                let string = render(
-                    SVG.Group {
-                        SVG.Text("Hello")
-                        SVG.Text(" ")
-                        SVG.Text("World")
-                    }
-                )
-                #expect(string == "Hello World")
-            }
-
-            @Test
-            func `single child passes through`() {
-                let string = render(
-                    SVG.Group {
-                        SVG.Text("Only")
-                    }
-                )
-                #expect(string == "Only")
-            }
+        @Test
+        func `composes children sequentially`() {
+            let string = render(
+                SVG.Group {
+                    SVG.Text("Hello")
+                    SVG.Text(" ")
+                    SVG.Text("World")
+                }
+            )
+            #expect(string == "Hello World")
         }
 
-        @Suite struct EdgeCase {
+        @Test
+        func `single child passes through`() {
+            let string = render(
+                SVG.Group {
+                    SVG.Text("Only")
+                }
+            )
+            #expect(string == "Only")
+        }
+    }
 
-            @Test
-            func `empty group renders nothing`() {
-                let string = render(
-                    SVG.Group {
-                        SVG.Empty()
-                    }
-                )
-                #expect(string.isEmpty)
-            }
+    @Suite struct `Edge Case` {
+
+        @Test
+        func `empty group renders nothing`() {
+            let string = render(
+                SVG.Group {
+                    SVG.Empty()
+                }
+            )
+            #expect(string.isEmpty)
         }
     }
 }

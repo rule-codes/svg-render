@@ -12,8 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "SVG Rendering", targets: ["SVG Rendering"]),
-        .library(name: "SVG Rendering Test Support", targets: ["SVG Rendering Test Support"]),
+        .library(name: "SVG Rendering", targets: ["SVG Rendering"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -76,20 +75,11 @@ let package = Package(
                 .product(name: "Geometry", package: "geometry"),
             ]
         ),
-        .target(
-            name: "SVG Rendering Test Support",
-            dependencies: [
-                .target(name: "SVG Rendering"),
-                .product(name: "Space Test Support", package: "space"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "SVG Rendering Tests",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .target(name: "SVG Rendering"),
-                .target(name: "SVG Rendering Test Support"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
             ],
             path: "Tests/SVG Rendering Tests"
@@ -99,17 +89,15 @@ let package = Package(
 )
 
 for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
-    let ecosystem: [SwiftSetting] = [
-        .strictMemorySafety(),
-        .enableUpcomingFeature("ExistentialAny"),
-        .enableUpcomingFeature("InternalImportsByDefault"),
-        .enableUpcomingFeature("MemberImportVisibility"),
-        .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
-        .enableExperimentalFeature("Lifetimes"),
-        .enableUpcomingFeature("InferIsolatedConformances"),
-    ]
-
-    let package: [SwiftSetting] = []
-
-    target.swiftSettings = (target.swiftSettings ?? []) + ecosystem + package
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
 }

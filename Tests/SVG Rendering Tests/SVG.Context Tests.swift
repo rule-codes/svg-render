@@ -1,11 +1,13 @@
 import Byte
 import Dictionary_Ordered
-import SVG_Rendering_Test_Support
+import SVG_Rendering
 import Testing
 
-enum `SVG.Context Tests` {}
+private func render(_ view: some SVG.View) -> String {
+    String(decoding: [Byte](view), as: UTF8.self)
+}
 
-extension `SVG.Context Tests` {
+extension SVG.Context {
     @Suite struct Test {
         @Suite struct Unit {
 
@@ -27,7 +29,7 @@ extension `SVG.Context Tests` {
             func `indented increases indentation level`() {
                 let context = SVG.Context(.pretty)
                 let indented = context.indented()
-                #expect(indented.currentIndentation.count > context.currentIndentation.count)
+                #expect(indented.indentation.count > context.indentation.count)
             }
 
             @Test
@@ -35,7 +37,7 @@ extension `SVG.Context Tests` {
                 let context = SVG.Context(.pretty)
                 let indented = context.indented()
                 let outdented = indented.outdented()
-                #expect(outdented.currentIndentation.count == context.currentIndentation.count)
+                #expect(outdented.indentation.count == context.indentation.count)
             }
 
             @Test
@@ -47,14 +49,14 @@ extension `SVG.Context Tests` {
     }
 }
 
-extension `SVG.Context Tests`.Test {
-    @Suite struct EdgeCase {
+extension SVG.Context.Test {
+    @Suite struct `Edge Case` {
 
         @Test
         func `outdented at root level does not underflow`() {
             let context = SVG.Context(.pretty)
             let outdented = context.outdented()
-            #expect(outdented.currentIndentation.isEmpty)
+            #expect(outdented.indentation.isEmpty)
         }
 
         @Test

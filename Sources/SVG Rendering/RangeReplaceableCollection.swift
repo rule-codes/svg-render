@@ -22,7 +22,6 @@ extension RangeReplaceableCollection<Byte> {
         _ view: View,
         configuration: SVG.Context.Configuration? = nil
     ) async {
-        await Task.yield()
         var buffer = Self()
         var context = SVG.Context(configuration ?? .default)
         View._render(view, into: &buffer, context: &context)

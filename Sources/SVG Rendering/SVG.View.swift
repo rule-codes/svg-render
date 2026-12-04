@@ -1,11 +1,10 @@
 public import Byte
 import Dictionary_Ordered
 import Formatter
-public import Renderer
-public import W3C_SVG
+import RFC_3987
+import Renderer
 import Space
-
-public enum SVG {}
+public import W3C_SVG
 
 extension SVG {
     public protocol View {
@@ -146,6 +145,8 @@ extension SVG.View {
         attribute("d", value)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `pathLength`.
     public func pathLength(_ value: Double?) -> SVG._Attributes<Self> {
         attribute("pathLength", value)
     }
@@ -153,10 +154,14 @@ extension SVG.View {
 
 extension SVG.View {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `viewBox`.
     public func viewBox(_ value: W3C.SVG.`2`.Types.ViewBox?) -> SVG._Attributes<Self> {
         attribute("viewBox", value?.description)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `preserveAspectRatio`.
     public func preserveAspectRatio(_ value: W3C.SVG.`2`.Types.PreserveAspectRatio?) -> SVG._Attributes<Self> {
         attribute("preserveAspectRatio", value?.description)
     }
@@ -172,6 +177,8 @@ extension SVG.View {
         attribute("href", value)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the XLink attribute `xlink:href`.
     public func xlinkHref(_ value: String?) -> SVG._Attributes<Self> {
         attribute("xlink:href", value)
     }
@@ -199,18 +206,26 @@ extension SVG.View {
 
 extension SVG.View {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `refX`.
     public func refX(_ value: W3C.SVG.`2`.X?) -> SVG._Attributes<Self> {
         attribute("refX", value)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `refY`.
     public func refY(_ value: W3C.SVG.`2`.Y?) -> SVG._Attributes<Self> {
         attribute("refY", value)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `markerWidth`.
     public func markerWidth(_ value: W3C.SVG.`2`.Width?) -> SVG._Attributes<Self> {
         attribute("markerWidth", value)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `markerHeight`.
     public func markerHeight(_ value: W3C.SVG.`2`.Height?) -> SVG._Attributes<Self> {
         attribute("markerHeight", value)
     }
@@ -218,11 +233,432 @@ extension SVG.View {
 
 extension SVG.View {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `textLength`.
     public func textLength(_ value: W3C.SVG.`2`.Types.Length?) -> SVG._Attributes<Self> {
         attribute("textLength", value?.description)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `lengthAdjust`.
     public func lengthAdjust(_ value: W3C.SVG.`2`.Text.Text.LengthAdjust?) -> SVG._Attributes<Self> {
-        attribute("lengthAdjust", value?.rawValue)
+        attribute("lengthAdjust", value.map(SVG.spelling(of:)))
+    }
+}
+
+extension SVG.View {
+    /// Writes an element's own typed field as one more attribute layer, in the
+    /// same order as the public modifiers, so the attribute order does not depend
+    /// on whether a field went through a modifier.
+    func field(_ name: String, _ value: String?) -> SVG._Attributes<Self> {
+        attribute(name, value)
+    }
+}
+
+extension SVG.View {
+
+    /// Writes the timing attributes of an animation element as one attribute layer, in a fixed order.
+    func timing(_ timing: W3C.SVG.`2`.Animation.Timing) -> SVG._Attributes<Self> {
+        var attributes = SVG.Context.Attributes()
+        func set(_ name: String, _ value: String?) {
+            if let value { attributes.set(name, value) }
+        }
+        set("begin", timing.begin)
+        set("dur", timing.dur?.description)
+        set("end", timing.end)
+        set("min", timing.min?.description)
+        set("max", timing.max?.description)
+        set("restart", timing.restart.map(SVG.spelling(of:)))
+        set("repeatCount", timing.repeatCount?.description)
+        set("repeatDur", timing.repeatDur?.description)
+        set("fill", timing.fill.map(SVG.spelling(of:)))
+        return SVG._Attributes(content: self, attributes: attributes)
+    }
+
+    /// Writes the value and addition attributes of an animation element as one attribute layer.
+    func values(_ values: W3C.SVG.`2`.Animation.Values) -> SVG._Attributes<Self> {
+        var attributes = SVG.Context.Attributes()
+        func set(_ name: String, _ value: String?) {
+            if let value { attributes.set(name, value) }
+        }
+        set("calcMode", values.calcMode.map(SVG.spelling(of:)))
+        set("values", values.values)
+        set("keyTimes", values.keyTimes?.description)
+        set("keySplines", values.keySplines?.description)
+        set("from", values.from)
+        set("to", values.to)
+        set("by", values.by)
+        set("additive", values.additive.map(SVG.spelling(of:)))
+        set("accumulate", values.accumulate.map(SVG.spelling(of:)))
+        return SVG._Attributes(content: self, attributes: attributes)
+    }
+}
+
+extension SVG.View {
+
+    /// What the element is to assistive technology, such as `.graphicsDocument` for a chart
+    /// or `.img` for an icon that is described as a whole.
+    public func role(_ role: W3C.SVG.`2`.Accessibility.Role) -> SVG._Attributes<Self> {
+        attribute("role", SVG.spelling(of: role))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the WAI-ARIA attribute `aria-label`.
+    /// The name assistive technology reads for the element (`aria-label`).
+    public func ariaLabel(_ label: String) -> SVG._Attributes<Self> {
+        attribute("aria-label", label)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the WAI-ARIA attribute `aria-labelledby`.
+    /// The elements, by id, whose text names this one (`aria-labelledby`).
+    public func ariaLabelledBy(_ ids: String...) -> SVG._Attributes<Self> {
+        attribute("aria-labelledby", ids.joined(separator: " "))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the WAI-ARIA attribute `aria-describedby`.
+    /// The elements, by id, whose text describes this one (`aria-describedby`).
+    public func ariaDescribedBy(_ ids: String...) -> SVG._Attributes<Self> {
+        attribute("aria-describedby", ids.joined(separator: " "))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the WAI-ARIA attribute `aria-description`.
+    public func ariaDescription(_ description: String) -> SVG._Attributes<Self> {
+        attribute("aria-description", description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the WAI-ARIA attribute `aria-roledescription`.
+    /// What kind of thing the element is, in words, when its role says too little (`aria-roledescription`).
+    public func ariaRoleDescription(_ description: String) -> SVG._Attributes<Self> {
+        attribute("aria-roledescription", description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the WAI-ARIA attribute `aria-hidden`.
+    /// Hides the element and its children from assistive technology (`aria-hidden="true"`).
+    public func ariaHidden() -> SVG._Attributes<Self> {
+        attribute("aria-hidden", "true")
+    }
+
+    /// Any other ARIA property, by its name without `aria-`.
+    public func aria(_ property: String, _ value: String) -> SVG._Attributes<Self> {
+        attribute("aria-" + property, value)
+    }
+
+    /// The language of the element's text, as a BCP 47 language tag such as `nl` or `en-GB`.
+    public func lang(_ tag: String) -> SVG._Attributes<Self> {
+        attribute("lang", tag)
+    }
+
+    /// Whether the element takes keyboard focus, and when (`tabindex`).
+    public func tabindex(_ focus: SVG.Focus) -> SVG._Attributes<Self> {
+        attribute("tabindex", focus.index)
+    }
+}
+
+extension SVG.View {
+
+    /// Fills the shape with a typed paint: none, a colour, or a paint server by its id.
+    public func fill(_ paint: W3C.SVG.`2`.Painting.Paint) -> SVG._Attributes<Self> {
+        attribute("fill", paint.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `fill-opacity`.
+    public func fillOpacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+        attribute("fill-opacity", opacity.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `fill-rule`.
+    public func fillRule(_ rule: W3C.SVG.`2`.Painting.FillRule) -> SVG._Attributes<Self> {
+        attribute("fill-rule", SVG.spelling(of: rule))
+    }
+
+    /// Strokes the outline with a typed paint.
+    public func stroke(_ paint: W3C.SVG.`2`.Painting.Paint) -> SVG._Attributes<Self> {
+        attribute("stroke", paint.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `stroke-width`.
+    public func strokeWidth(_ width: W3C.SVG.`2`.Types.Length) -> SVG._Attributes<Self> {
+        attribute("stroke-width", width.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `stroke-opacity`.
+    public func strokeOpacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+        attribute("stroke-opacity", opacity.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `stroke-linecap`.
+    public func strokeLinecap(_ cap: W3C.SVG.`2`.Painting.Line.Cap) -> SVG._Attributes<Self> {
+        attribute("stroke-linecap", SVG.spelling(of: cap))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `stroke-linejoin`.
+    public func strokeLinejoin(_ join: W3C.SVG.`2`.Painting.Line.Join) -> SVG._Attributes<Self> {
+        attribute("stroke-linejoin", SVG.spelling(of: join))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `stroke-dasharray`.
+    public func strokeDasharray(_ dashes: W3C.SVG.`2`.Painting.Line.Dashes) -> SVG._Attributes<Self> {
+        attribute("stroke-dasharray", dashes.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `stroke-dashoffset`.
+    public func strokeDashoffset(_ offset: W3C.SVG.`2`.Types.Length) -> SVG._Attributes<Self> {
+        attribute("stroke-dashoffset", offset.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `stroke-miterlimit`.
+    /// The limit on a sharp miter join, as a ratio of the miter length to the stroke width.
+    public func strokeMiterlimit(_ limit: Double) -> SVG._Attributes<Self> {
+        attribute("stroke-miterlimit", limit)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `vector-effect`.
+    public func vectorEffect(_ effect: W3C.SVG.`2`.Painting.VectorEffect) -> SVG._Attributes<Self> {
+        attribute("vector-effect", SVG.spelling(of: effect))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `paint-order`.
+    /// The order in which fill, stroke and markers are painted; `stroke` first keeps a halo under the fill.
+    public func paintOrder(_ order: W3C.SVG.`2`.Painting.PaintOrder) -> SVG._Attributes<Self> {
+        attribute("paint-order", order.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `shape-rendering`.
+    public func shapeRendering(_ rendering: W3C.SVG.`2`.Painting.ShapeRendering) -> SVG._Attributes<Self> {
+        attribute("shape-rendering", SVG.spelling(of: rendering))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `text-rendering`.
+    public func textRendering(_ rendering: W3C.SVG.`2`.Painting.TextRendering) -> SVG._Attributes<Self> {
+        attribute("text-rendering", SVG.spelling(of: rendering))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `image-rendering`.
+    public func imageRendering(_ rendering: W3C.SVG.`2`.Painting.ImageRendering) -> SVG._Attributes<Self> {
+        attribute("image-rendering", SVG.spelling(of: rendering))
+    }
+
+    /// The colour `currentColor` stands for in this element and its children.
+    public func color(_ color: W3C.SVG.`2`.Types.Color) -> SVG._Attributes<Self> {
+        attribute("color", color.description)
+    }
+
+    public func opacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+        attribute("opacity", opacity.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `stop-color`.
+    /// Gives a gradient stop its colour.
+    public func stopColor(_ color: W3C.SVG.`2`.Types.Color) -> SVG._Attributes<Self> {
+        attribute("stop-color", color.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `stop-opacity`.
+    public func stopOpacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+        attribute("stop-opacity", opacity.description)
+    }
+
+    /// Transforms the element by the functions of the list, in order.
+    public func transform(_ list: W3C.SVG.`2`.Types.Transform.List) -> SVG._Attributes<Self> {
+        attribute("transform", list.description)
+    }
+}
+
+extension SVG.View {
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `clip-rule`.
+    public func clipRule(_ rule: W3C.SVG.`2`.Painting.FillRule) -> SVG._Attributes<Self> {
+        attribute("clip-rule", SVG.spelling(of: rule))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `clip-path`.
+    /// Clips the element to the `clipPath` element with this id.
+    public func clipPath(id: String) -> SVG._Attributes<Self> {
+        attribute("clip-path", "url(#\(id))")
+    }
+
+    /// Masks the element with the `mask` element with this id.
+    public func mask(id: String) -> SVG._Attributes<Self> {
+        attribute("mask", "url(#\(id))")
+    }
+
+    /// Applies the `filter` element with this id.
+    public func filter(id: String) -> SVG._Attributes<Self> {
+        attribute("filter", "url(#\(id))")
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `marker-start`.
+    /// Draws the `marker` element with this id at the first vertex.
+    public func markerStart(id: String) -> SVG._Attributes<Self> {
+        attribute("marker-start", "url(#\(id))")
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `marker-mid`.
+    /// Draws the `marker` element with this id at every vertex but the first and last.
+    public func markerMid(id: String) -> SVG._Attributes<Self> {
+        attribute("marker-mid", "url(#\(id))")
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `marker-end`.
+    /// Draws the `marker` element with this id at the last vertex.
+    public func markerEnd(id: String) -> SVG._Attributes<Self> {
+        attribute("marker-end", "url(#\(id))")
+    }
+}
+
+extension SVG.View {
+
+    public func display(_ display: W3C.SVG.`2`.Rendering.Display) -> SVG._Attributes<Self> {
+        attribute("display", SVG.spelling(of: display))
+    }
+
+    public func visibility(_ visibility: W3C.SVG.`2`.Rendering.Visibility) -> SVG._Attributes<Self> {
+        attribute("visibility", SVG.spelling(of: visibility))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `mix-blend-mode`.
+    public func mixBlendMode(_ mode: W3C.SVG.`2`.Rendering.BlendMode) -> SVG._Attributes<Self> {
+        attribute("mix-blend-mode", SVG.spelling(of: mode))
+    }
+
+    public func isolation(_ isolation: W3C.SVG.`2`.Rendering.Isolation) -> SVG._Attributes<Self> {
+        attribute("isolation", SVG.spelling(of: isolation))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `pointer-events`.
+    public func pointerEvents(_ events: W3C.SVG.`2`.Interactivity.PointerEvents) -> SVG._Attributes<Self> {
+        attribute("pointer-events", SVG.spelling(of: events))
+    }
+
+    public func cursor(_ cursor: W3C.SVG.`2`.Interactivity.Cursor) -> SVG._Attributes<Self> {
+        attribute("cursor", SVG.spelling(of: cursor))
+    }
+}
+
+extension SVG.View {
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `flood-color`.
+    /// The colour of an `feFlood` or `feDropShadow`.
+    public func floodColor(_ color: W3C.SVG.`2`.Types.Color) -> SVG._Attributes<Self> {
+        attribute("flood-color", color.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `flood-opacity`.
+    public func floodOpacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+        attribute("flood-opacity", opacity.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `lighting-color`.
+    /// The colour of the light of `feDiffuseLighting` and `feSpecularLighting`.
+    public func lightingColor(_ color: W3C.SVG.`2`.Types.Color) -> SVG._Attributes<Self> {
+        attribute("lighting-color", color.description)
+    }
+}
+
+extension SVG.View {
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `font-family`.
+    public func fontFamily(_ families: W3C.SVG.`2`.Text.Font.Family.List) -> SVG._Attributes<Self> {
+        attribute("font-family", families.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `font-size`.
+    public func fontSize(_ size: W3C.SVG.`2`.Text.Font.Size) -> SVG._Attributes<Self> {
+        attribute("font-size", size.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `font-weight`.
+    public func fontWeight(_ weight: W3C.SVG.`2`.Text.Font.Weight) -> SVG._Attributes<Self> {
+        attribute("font-weight", weight.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `font-style`.
+    public func fontStyle(_ style: W3C.SVG.`2`.Text.Font.Style) -> SVG._Attributes<Self> {
+        attribute("font-style", SVG.spelling(of: style))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `font-variant`.
+    public func fontVariant(_ variant: W3C.SVG.`2`.Text.Font.Variant) -> SVG._Attributes<Self> {
+        attribute("font-variant", SVG.spelling(of: variant))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `letter-spacing`.
+    public func letterSpacing(_ spacing: W3C.SVG.`2`.Text.Spacing) -> SVG._Attributes<Self> {
+        attribute("letter-spacing", spacing.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `word-spacing`.
+    public func wordSpacing(_ spacing: W3C.SVG.`2`.Text.Spacing) -> SVG._Attributes<Self> {
+        attribute("word-spacing", spacing.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `text-decoration`.
+    public func textDecoration(_ decoration: W3C.SVG.`2`.Text.Decoration) -> SVG._Attributes<Self> {
+        attribute("text-decoration", decoration.description)
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `text-anchor`.
+    public func textAnchor(_ anchor: W3C.SVG.`2`.Text.Anchor) -> SVG._Attributes<Self> {
+        attribute("text-anchor", SVG.spelling(of: anchor))
+    }
+
+    // swift-linter:disable:next compound identifier
+    // REASON: the name spells the SVG 2 attribute `dominant-baseline`.
+    public func dominantBaseline(_ baseline: W3C.SVG.`2`.Text.Baseline) -> SVG._Attributes<Self> {
+        attribute("dominant-baseline", SVG.spelling(of: baseline))
+    }
+}
+
+extension SVG.View {
+    /// Sets the class attribute from typed names, so a drawing and the stylesheet that styles it read one source.
+    public func `class`<Name: RawRepresentable>(
+        _ names: Name...
+    ) -> SVG._Attributes<Self> where Name.RawValue == String {
+        attribute("class", names.map(\.rawValue).joined(separator: " "))
+    }
+
+    /// Sets the class attribute from plain names.
+    public func `class`(_ names: String...) -> SVG._Attributes<Self> {
+        attribute("class", names.joined(separator: " "))
     }
 }

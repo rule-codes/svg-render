@@ -1,31 +1,31 @@
 import Byte
-import SVG_Rendering_Test_Support
+import SVG_Rendering
 import Testing
 
+private func render(_ view: some SVG.View) -> String {
+    String(decoding: [Byte](view), as: UTF8.self)
+}
+
 @Suite
-struct `SVG.View Painting Tests` {
+struct `Painting Tests` {
 
     enum Name: String {
         case glyph
         case leaf
     }
 
-    static func render<V: SVG.View>(_ view: V) -> String {
-        String(decoding: [Byte](view), as: UTF8.self)
-    }
-
     static var shape: SVG.Element<SVG.Empty> { SVG.Element(tag: "path") { SVG.Empty() } }
 
     @Test
     func `fill and stroke take a typed paint`() {
-        #expect(Self.render(Self.shape.fill(.none)).contains(#"fill="none""#))
-        #expect(Self.render(Self.shape.fill(.server(id: "leaf"))).contains(#"fill="url(#leaf)""#))
-        #expect(Self.render(Self.shape.stroke(.currentColor)).contains(#"stroke="currentColor""#))
+        #expect(render(Self.shape.fill(.none)).contains(#"fill="none""#))
+        #expect(render(Self.shape.fill(.server(id: "leaf"))).contains(#"fill="url(#leaf)""#))
+        #expect(render(Self.shape.stroke(.currentColor)).contains(#"stroke="currentColor""#))
     }
 
     @Test
     func `line caps, joins and rules take their own types`() {
-        let drawn = Self.render(Self.shape.strokeLinecap(.round).strokeLinejoin(.round).fillRule(.evenodd).clipRule(.evenodd))
+        let drawn = render(Self.shape.strokeLinecap(.round).strokeLinejoin(.round).fillRule(.evenodd).clipRule(.evenodd))
         #expect(drawn.contains(#"stroke-linecap="round""#))
         #expect(drawn.contains(#"stroke-linejoin="round""#))
         #expect(drawn.contains(#"fill-rule="evenodd""#))
@@ -34,19 +34,19 @@ struct `SVG.View Painting Tests` {
 
     @Test
     func `a clip path is named by its id`() {
-        #expect(Self.render(Self.shape.clipPath(id: "tile")).contains(#"clip-path="url(#tile)""#))
+        #expect(render(Self.shape.clipPath(id: "tile")).contains(#"clip-path="url(#tile)""#))
     }
 
     @Test
     func `typed names become the class attribute`() {
-        #expect(Self.render(Self.shape.class(Name.glyph, .leaf)).contains(#"class="glyph leaf""#))
+        #expect(render(Self.shape.class(Name.glyph, .leaf)).contains(#"class="glyph leaf""#))
     }
 }
 
-extension `SVG.View Painting Tests` {
+extension `Painting Tests` {
     @Test
     func `a geometry attribute takes a number literal, whole or not`() {
-        let drawn = Self.render(Self.shape.rx(2.5).cx(11).x1(0.5))
+        let drawn = render(Self.shape.rx(2.5).cx(11).x1(0.5))
         #expect(drawn.contains(#"rx="2.5""#))
         #expect(drawn.contains(#"cx="11""#))
         #expect(drawn.contains(#"x1="0.5""#))
@@ -54,14 +54,14 @@ extension `SVG.View Painting Tests` {
 
     @Test
     func `a gradient stop takes a typed colour`() {
-        #expect(Self.render(Self.shape.stopColor(.hex("b2334f"))).contains(##"stop-color="#b2334f""##))
+        #expect(render(Self.shape.stopColor(.hex("b2334f"))).contains(##"stop-color="#b2334f""##))
     }
 }
 
-extension `SVG.View Painting Tests` {
+extension `Painting Tests` {
     @Test
     func `opacities, widths and dashes take literals of their standard types`() {
-        let drawn = Self.render(
+        let drawn = render(
             Self.shape.opacity(0.5).fillOpacity(.percentage(80)).strokeOpacity(1)
                 .strokeWidth(.percentage(2)).strokeDashoffset(4).strokeDasharray([5, 3])
         )
@@ -71,18 +71,18 @@ extension `SVG.View Painting Tests` {
         #expect(drawn.contains(#"stroke-width="2%""#))
         #expect(drawn.contains(#"stroke-dashoffset="4""#))
         #expect(drawn.contains(#"stroke-dasharray="5 3""#))
-        #expect(Self.render(Self.shape.strokeDasharray(.none)).contains(#"stroke-dasharray="none""#))
+        #expect(render(Self.shape.strokeDasharray(.none)).contains(#"stroke-dasharray="none""#))
     }
 
     @Test
     func `a transform takes a list of typed functions`() {
-        let drawn = Self.render(Self.shape.transform([.translate(x: 10, y: 20), .rotate(angle: 45, cx: 5, cy: 5)]))
+        let drawn = render(Self.shape.transform([.translate(x: 10, y: 20), .rotate(angle: 45, cx: 5, cy: 5)]))
         #expect(drawn.contains(#"transform="translate(10 20) rotate(45 5 5)""#))
     }
 
     @Test
     func `font and text attributes take their standard types`() {
-        let drawn = Self.render(
+        let drawn = render(
             Self.shape.fontFamily(["Inter", .sansSerif]).fontSize(14).fontWeight(600).fontStyle(.italic)
                 .textAnchor(.middle).dominantBaseline(.central)
         )
@@ -96,7 +96,7 @@ extension `SVG.View Painting Tests` {
 
     @Test
     func `masks, filters and markers are named by their id`() {
-        let drawn = Self.render(Self.shape.mask(id: "m").filter(id: "f").markerStart(id: "a").markerMid(id: "b").markerEnd(id: "c"))
+        let drawn = render(Self.shape.mask(id: "m").filter(id: "f").markerStart(id: "a").markerMid(id: "b").markerEnd(id: "c"))
         #expect(drawn.contains(#"mask="url(#m)""#))
         #expect(drawn.contains(#"filter="url(#f)""#))
         #expect(drawn.contains(#"marker-start="url(#a)""#))
@@ -106,7 +106,7 @@ extension `SVG.View Painting Tests` {
 
     @Test
     func `a gradient stop writes its typed offset, colour and opacity`() {
-        let drawn = Self.render(W3C.SVG.`2`.Paint.Stop(offset: .percentage(25), stopColor: .named("red"), stopOpacity: 0.5))
+        let drawn = render(W3C.SVG.`2`.Paint.Stop(offset: .percentage(25), stopColor: .named("red"), stopOpacity: 0.5))
         #expect(drawn.contains(#"offset="0.25""#))
         #expect(drawn.contains(#"stop-color="red""#))
         #expect(drawn.contains(#"stop-opacity="0.5""#))
