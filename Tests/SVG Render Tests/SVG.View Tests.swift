@@ -1,5 +1,5 @@
 import Byte
-import SVG_Rendering
+import SVG_Render
 import Testing
 
 private func render(_ view: some SVG.View) -> String {
