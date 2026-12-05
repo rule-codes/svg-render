@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "SVG Rendering", targets: ["SVG Rendering"])
+        .library(name: "SVG Render", targets: ["SVG Render"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -48,7 +48,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "SVG Rendering",
+            name: "SVG Render",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Renderer", package: "renderer"),
@@ -73,13 +73,13 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "SVG Rendering Tests",
+            name: "SVG Render Tests",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
-                .target(name: "SVG Rendering"),
+                .target(name: "SVG Render"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
             ],
-            path: "Tests/SVG Rendering Tests"
+            path: "Tests/SVG Render Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
