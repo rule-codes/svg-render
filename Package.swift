@@ -54,7 +54,7 @@ let package = Package(
                 .product(name: "Renderer", package: "renderer"),
                 .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "W3C SVG", package: "w3c-svg"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Formatter", package: "formatter"),
                 .product(name: "Space", package: "space"),
@@ -77,7 +77,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .target(name: "SVG Render"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
             ],
             path: "Tests/SVG Render Tests"
         ),

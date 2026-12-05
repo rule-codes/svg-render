@@ -55,6 +55,6 @@ extension SVG.Context {
 extension SVG.Context {
 
     public typealias Attributes = __DictionaryOrdered<
-        Buffer<Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<String, String>>>.Linear>>.Shared
+        Buffer<Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<__DictionaryEntry<String, String>>>.Linear>>.Shared
     >
 }

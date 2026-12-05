@@ -1,4 +1,4 @@
-import RFC_3987
+import IETF_RFC_3987
 public import W3C_SVG
 
 extension W3C.SVG.`2`.Styling.Style: SVG.View {

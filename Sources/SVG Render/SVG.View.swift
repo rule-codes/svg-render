@@ -1,7 +1,7 @@
 public import Byte
 import Dictionary_Ordered
 import Formatter
-import RFC_3987
+import IETF_RFC_3987
 import Renderer
 import Space
 public import W3C_SVG

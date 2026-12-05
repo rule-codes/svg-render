@@ -7,8 +7,8 @@ extension W3C.SVG.Context.Ellipse: SVG.View {
         SVG.Element(tag: "ellipse") { SVG.Empty() }
             .cx(ellipse.center.x)
             .cy(ellipse.center.y)
-            .rx(W3C.SVG.`2`.Width.quantized(ellipse.semiMajor.underlying))
-            .ry(W3C.SVG.`2`.Height.quantized(ellipse.semiMinor.underlying))
+            .rx(W3C.SVG.`2`.Width.quantized(ellipse.semiaxes.major.underlying))
+            .ry(W3C.SVG.`2`.Height.quantized(ellipse.semiaxes.minor.underlying))
     }
 
     public func translated(by vector: W3C.SVG.`2`.Vector) -> some SVG.View {
