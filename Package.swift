@@ -78,6 +78,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .target(name: "SVG Render"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "Dictionary Ordered", package: "dictionary"),
             ],
             path: "Tests/SVG Render Tests"
         ),
