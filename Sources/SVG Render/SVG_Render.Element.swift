@@ -31,7 +31,9 @@ extension SVG_Render.Element {
         buffer.append(Byte(bitPattern: ASCII.Character.Graphic.lessThanSign))
         buffer.append(contentsOf: svg.tag.utf8.lazy.map(Byte.init(bitPattern:)))
 
-        for (name, value) in context.attributes {
+        for entry in context.attributes {
+            let name = entry.key
+            let value = entry.value
             buffer.append(Byte(bitPattern: ASCII.SPACE.sp))
             buffer.append(contentsOf: name.utf8.lazy.map(Byte.init(bitPattern:)))
             buffer.append(Byte(bitPattern: ASCII.Character.Graphic.equalsSign))

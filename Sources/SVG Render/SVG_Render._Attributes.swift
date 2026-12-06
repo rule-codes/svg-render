@@ -22,8 +22,8 @@ extension SVG_Render._Attributes {
     ) where Buffer.Element == Byte {
         let previousValue = context.attributes
         defer { context.attributes = previousValue }
-        for (key, value) in svg.attributes {
-            context.attributes.set(key, value)
+        for entry in svg.attributes {
+            context.attributes.set(entry.key, entry.value)
         }
         Content._render(svg.content, into: &buffer, context: &context)
     }
