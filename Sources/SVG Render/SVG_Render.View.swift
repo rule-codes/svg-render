@@ -78,63 +78,63 @@ extension SVG_Render.View {
 
 extension SVG_Render.View {
 
-    public func x(_ value: W3C.SVG.`2`.X?) -> SVG_Render._Attributes<Self> {
+    public func x(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG_Render._Attributes<Self> {
         attribute("x", value)
     }
 
-    public func y(_ value: W3C.SVG.`2`.Y?) -> SVG_Render._Attributes<Self> {
+    public func y(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG_Render._Attributes<Self> {
         attribute("y", value)
     }
 
-    public func width(_ value: W3C.SVG.`2`.Width?) -> SVG_Render._Attributes<Self> {
+    public func width(_ value: W3C.SVG.`2`.SVGGeometry.Width?) -> SVG_Render._Attributes<Self> {
         attribute("width", value)
     }
 
-    public func height(_ value: W3C.SVG.`2`.Height?) -> SVG_Render._Attributes<Self> {
+    public func height(_ value: W3C.SVG.`2`.SVGGeometry.Height?) -> SVG_Render._Attributes<Self> {
         attribute("height", value)
     }
 
-    public func cx(_ value: W3C.SVG.`2`.X?) -> SVG_Render._Attributes<Self> {
+    public func cx(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG_Render._Attributes<Self> {
         attribute("cx", value)
     }
 
-    public func cy(_ value: W3C.SVG.`2`.Y?) -> SVG_Render._Attributes<Self> {
+    public func cy(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG_Render._Attributes<Self> {
         attribute("cy", value)
     }
 
-    public func r(_ value: W3C.SVG.`2`.Radius?) -> SVG_Render._Attributes<Self> {
+    public func r(_ value: W3C.SVG.`2`.SVGGeometry.Radius?) -> SVG_Render._Attributes<Self> {
         attribute("r", value)
     }
 
-    public func rx(_ value: W3C.SVG.`2`.Width?) -> SVG_Render._Attributes<Self> {
+    public func rx(_ value: W3C.SVG.`2`.SVGGeometry.Width?) -> SVG_Render._Attributes<Self> {
         attribute("rx", value)
     }
 
-    public func ry(_ value: W3C.SVG.`2`.Height?) -> SVG_Render._Attributes<Self> {
+    public func ry(_ value: W3C.SVG.`2`.SVGGeometry.Height?) -> SVG_Render._Attributes<Self> {
         attribute("ry", value)
     }
 
-    public func x1(_ value: W3C.SVG.`2`.X?) -> SVG_Render._Attributes<Self> {
+    public func x1(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG_Render._Attributes<Self> {
         attribute("x1", value)
     }
 
-    public func y1(_ value: W3C.SVG.`2`.Y?) -> SVG_Render._Attributes<Self> {
+    public func y1(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG_Render._Attributes<Self> {
         attribute("y1", value)
     }
 
-    public func x2(_ value: W3C.SVG.`2`.X?) -> SVG_Render._Attributes<Self> {
+    public func x2(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG_Render._Attributes<Self> {
         attribute("x2", value)
     }
 
-    public func y2(_ value: W3C.SVG.`2`.Y?) -> SVG_Render._Attributes<Self> {
+    public func y2(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG_Render._Attributes<Self> {
         attribute("y2", value)
     }
 
-    public func dx(_ value: W3C.SVG.`2`.Dx?) -> SVG_Render._Attributes<Self> {
+    public func dx(_ value: W3C.SVG.`2`.SVGGeometry.Dx?) -> SVG_Render._Attributes<Self> {
         attribute("dx", value)
     }
 
-    public func dy(_ value: W3C.SVG.`2`.Dy?) -> SVG_Render._Attributes<Self> {
+    public func dy(_ value: W3C.SVG.`2`.SVGGeometry.Dy?) -> SVG_Render._Attributes<Self> {
         attribute("dy", value)
     }
 
@@ -209,25 +209,25 @@ extension SVG_Render.View {
 
     // swift-linter:disable:next compound identifier
     // REASON: the name spells the SVG 2 attribute `refX`.
-    public func refX(_ value: W3C.SVG.`2`.X?) -> SVG_Render._Attributes<Self> {
+    public func refX(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG_Render._Attributes<Self> {
         attribute("refX", value)
     }
 
     // swift-linter:disable:next compound identifier
     // REASON: the name spells the SVG 2 attribute `refY`.
-    public func refY(_ value: W3C.SVG.`2`.Y?) -> SVG_Render._Attributes<Self> {
+    public func refY(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG_Render._Attributes<Self> {
         attribute("refY", value)
     }
 
     // swift-linter:disable:next compound identifier
     // REASON: the name spells the SVG 2 attribute `markerWidth`.
-    public func markerWidth(_ value: W3C.SVG.`2`.Width?) -> SVG_Render._Attributes<Self> {
+    public func markerWidth(_ value: W3C.SVG.`2`.SVGGeometry.Width?) -> SVG_Render._Attributes<Self> {
         attribute("markerWidth", value)
     }
 
     // swift-linter:disable:next compound identifier
     // REASON: the name spells the SVG 2 attribute `markerHeight`.
-    public func markerHeight(_ value: W3C.SVG.`2`.Height?) -> SVG_Render._Attributes<Self> {
+    public func markerHeight(_ value: W3C.SVG.`2`.SVGGeometry.Height?) -> SVG_Render._Attributes<Self> {
         attribute("markerHeight", value)
     }
 }

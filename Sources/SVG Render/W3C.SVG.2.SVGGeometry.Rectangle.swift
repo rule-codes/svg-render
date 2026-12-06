@@ -5,7 +5,7 @@ import Renderer
 import Renderer_Document
 public import W3C_SVG
 
-extension W3C.SVG.`2`.Shapes.Rectangle {
+extension W3C.SVG.`2`.SVGGeometry.Rectangle {
 
     public func callAsFunction<Content: SVG_Render.View>(
         @Renderer.Document.Builder _ content: () -> Content = { SVG_Render.Empty() }

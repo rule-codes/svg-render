@@ -11,7 +11,7 @@ extension W3C.SVG.Context.Rectangle: SVG_Render.View {
             .height(rectangle.height)
     }
 
-    public func translated(by vector: W3C.SVG.`2`.Vector) -> some SVG_Render.View {
+    public func translated(by vector: W3C.SVG.`2`.SVGGeometry.Vector<2>) -> some SVG_Render.View {
         self.transform([.translate(x: vector.dx, y: vector.dy)])
     }
 
@@ -27,15 +27,15 @@ extension W3C.SVG.Context.Rectangle: SVG_Render.View {
         self.transform([.rotate(angle: angle)])
     }
 
-    public func rotated(by angle: W3C.SVG.`2`.Degrees, around center: W3C.SVG.`2`.Point) -> some SVG_Render.View {
+    public func rotated(by angle: W3C.SVG.`2`.Degrees, around center: W3C.SVG.`2`.SVGGeometry.Point<2>) -> some SVG_Render.View {
         self.transform([.rotate(angle: angle, cx: center.x, cy: center.y)])
     }
 
-    public func rx(_ value: W3C.SVG.`2`.Width) -> some SVG_Render.View {
+    public func rx(_ value: W3C.SVG.`2`.SVGGeometry.Width) -> some SVG_Render.View {
         SVG_Render._Attributes(content: self, attributes: .init()).rx(value)
     }
 
-    public func ry(_ value: W3C.SVG.`2`.Height) -> some SVG_Render.View {
+    public func ry(_ value: W3C.SVG.`2`.SVGGeometry.Height) -> some SVG_Render.View {
         SVG_Render._Attributes(content: self, attributes: .init()).ry(value)
     }
 }

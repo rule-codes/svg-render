@@ -10,7 +10,7 @@ extension W3C.SVG.Context.Circle: SVG_Render.View {
             .r(circle.r)
     }
 
-    public func translated(by vector: W3C.SVG.`2`.Vector) -> some SVG_Render.View {
+    public func translated(by vector: W3C.SVG.`2`.SVGGeometry.Vector<2>) -> some SVG_Render.View {
         self.transform([.translate(x: vector.dx, y: vector.dy)])
     }
 
@@ -26,7 +26,7 @@ extension W3C.SVG.Context.Circle: SVG_Render.View {
         self.transform([.rotate(angle: angle)])
     }
 
-    public func rotated(by angle: W3C.SVG.`2`.Degrees, around center: W3C.SVG.`2`.Point) -> some SVG_Render.View {
+    public func rotated(by angle: W3C.SVG.`2`.Degrees, around center: W3C.SVG.`2`.SVGGeometry.Point<2>) -> some SVG_Render.View {
         self.transform([.rotate(angle: angle, cx: center.x, cy: center.y)])
     }
 }

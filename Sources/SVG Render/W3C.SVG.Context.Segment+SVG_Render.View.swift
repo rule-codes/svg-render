@@ -12,7 +12,7 @@ extension W3C.SVG.Context.Segment: SVG_Render.View {
             .y2(el.y2)
     }
 
-    public func translated(by vector: W3C.SVG.`2`.Vector) -> some SVG_Render.View {
+    public func translated(by vector: W3C.SVG.`2`.SVGGeometry.Vector<2>) -> some SVG_Render.View {
         self.transform([.translate(x: vector.dx, y: vector.dy)])
     }
 
