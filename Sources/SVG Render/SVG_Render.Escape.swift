@@ -2,7 +2,6 @@ import ASCII
 import Byte
 
 extension SVG_Render {
-    /// The entities an attribute value is written with in place of the characters XML reserves.
     enum Escape {}
 }
 

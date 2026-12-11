@@ -4,7 +4,6 @@ public import W3C_SVG
 
 extension W3C.SVG.`2`.Document.Metadata {
 
-    /// The metadata element holding `content`, written in another XML vocabulary.
     public func callAsFunction<Content: SVG_Render.View>(
         @Renderer.Document.Builder _ content: () -> Content = { SVG_Render.Empty() }
     ) -> some SVG_Render.View {

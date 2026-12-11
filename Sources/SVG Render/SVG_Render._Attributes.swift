@@ -3,7 +3,7 @@ public import Dictionary_Ordered
 import Renderer
 
 extension SVG_Render {
-    public struct _Attributes<Content: SVG_Render.View>: SVG_Render.View {
+    @frozen public struct _Attributes<Content: SVG_Render.View>: SVG_Render.View {
         let content: Content
         let attributes: SVG_Render.Context.Attributes
 

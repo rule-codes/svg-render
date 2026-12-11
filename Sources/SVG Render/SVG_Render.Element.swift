@@ -5,7 +5,7 @@ import Renderer
 import Renderer_Document
 
 extension SVG_Render {
-    public struct Element<Content: SVG_Render.View>: SVG_Render.View {
+    @frozen public struct Element<Content: SVG_Render.View>: SVG_Render.View {
         let tag: String
 
         @Renderer.Document.Builder public let content: Content?

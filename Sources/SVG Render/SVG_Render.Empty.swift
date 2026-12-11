@@ -1,7 +1,7 @@
 public import Byte
 
 extension SVG_Render {
-    public struct Empty: SVG_Render.View {
+    @frozen public struct Empty: SVG_Render.View {
 
         public init() {}
     }

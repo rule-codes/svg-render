@@ -1,7 +1,7 @@
 public import Byte
 
 extension SVG_Render {
-    public struct Raw: SVG_Render.View {
+    @frozen public struct Raw: SVG_Render.View {
 
         let content: String
 

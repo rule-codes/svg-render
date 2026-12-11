@@ -2,7 +2,7 @@ import ASCII
 public import Byte
 
 extension SVG_Render {
-    public struct Text: SVG_Render.View {
+    @frozen public struct Text: SVG_Render.View {
 
         let text: String
 

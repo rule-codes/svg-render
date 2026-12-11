@@ -2,7 +2,7 @@ import Renderer
 import Renderer_Document
 
 extension SVG_Render {
-    public struct Group<Content: SVG_Render.View>: SVG_Render.View {
+    @frozen public struct Group<Content: SVG_Render.View>: SVG_Render.View {
         let content: Content
 
         public init(@Renderer.Document.Builder _ content: () -> Content) {

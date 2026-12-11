@@ -6,7 +6,6 @@ public import W3C_SVG
 
 extension W3C.SVG.`2`.Animation.Motion {
 
-    /// The motion holding `content`, such as the `mpath` it follows.
     public func callAsFunction<Content: SVG_Render.View>(
         @Renderer.Document.Builder _ content: () -> Content = { SVG_Render.Empty() }
     ) -> some SVG_Render.View {

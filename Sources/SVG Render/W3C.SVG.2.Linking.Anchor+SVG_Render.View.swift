@@ -5,7 +5,6 @@ public import W3C_SVG
 
 extension W3C.SVG.`2`.Linking.Anchor {
 
-    /// The link holding `content`: the drawn content becomes the link's clickable area.
     public func callAsFunction<Content: SVG_Render.View>(
         @Renderer.Document.Builder _ content: () -> Content = { SVG_Render.Empty() }
     ) -> some SVG_Render.View {

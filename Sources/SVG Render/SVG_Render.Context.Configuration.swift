@@ -11,7 +11,7 @@ import Renderer
 import Storage
 
 extension SVG_Render.Context {
-    public struct Configuration: Sendable {
+    @frozen public struct Configuration: Sendable {
         public var indentation: [Byte]
         public var newline: [Byte]
 

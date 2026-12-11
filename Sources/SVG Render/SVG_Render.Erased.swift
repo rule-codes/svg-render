@@ -3,7 +3,7 @@ import Renderer
 import Renderer_Document
 
 extension SVG_Render {
-    public struct Erased: SVG_Render.View {
+    @frozen public struct Erased: SVG_Render.View {
         let renderInto: (inout [Byte], inout SVG_Render.Context) -> Void
 
         public init<T: SVG_Render.View>(_ base: T) {

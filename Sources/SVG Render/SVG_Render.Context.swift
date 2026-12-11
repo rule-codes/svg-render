@@ -11,7 +11,7 @@ import Renderer
 public import Storage
 
 extension SVG_Render {
-    public struct Context: Sendable {
+    @frozen public struct Context: Sendable {
 
         public var attributes: Attributes
 
