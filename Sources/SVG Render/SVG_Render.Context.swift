@@ -11,7 +11,8 @@ import Renderer
 public import Storage
 
 extension SVG_Render {
-    @frozen public struct Context: Sendable {
+    // UNFROZEN: the state of a render; it gets fields as rendering grows.
+    public struct Context: Sendable {
 
         public var attributes: Attributes
 

@@ -1,4 +1,4 @@
-@frozen public enum SVG_Render {}
+public enum SVG_Render {}
 
 extension SVG_Render {
     static func spelling<Keyword: RawRepresentable>(of keyword: Keyword) -> String where Keyword.RawValue == String {
