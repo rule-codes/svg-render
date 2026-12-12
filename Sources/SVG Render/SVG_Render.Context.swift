@@ -1,14 +1,5 @@
-public import Buffer
-public import Buffer_Linear
-public import Buffer_Sharing
 public import Byte
-public import Dictionary
-public import Dictionary_Ordered
-public import Hash_Table
-public import Hash_Table_Indexed
-public import Memory
 import Renderer
-public import Storage
 
 extension SVG_Render {
     // UNFROZEN: the state of a render; it gets fields as rendering grows.
@@ -51,11 +42,4 @@ extension SVG_Render.Context {
         }
         return copy
     }
-}
-
-extension SVG_Render.Context {
-
-    public typealias Attributes = __DictionaryOrdered<
-        Buffer<Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<__DictionaryEntry<String, String>>>.Linear>>.Shared
-    >
 }

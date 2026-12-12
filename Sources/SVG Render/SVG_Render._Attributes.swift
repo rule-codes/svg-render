@@ -1,5 +1,4 @@
 public import Byte
-public import Dictionary_Ordered
 import Renderer
 
 extension SVG_Render {
